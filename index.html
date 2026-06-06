@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Quran & Islam — Our Family</title>
+<meta name="description" content="A family Quran & Islam learning app for Hassan, Foziya, Jumana and Haniya">
+<meta name="theme-color" content="#f5c842">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Family Quran">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json" id="manifestLink">
+<link id="appleIcon" rel="apple-touch-icon">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=DM+Sans:wght@300;400;500;600&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080f;--surface:#0d1117;--card:#141b26;--card2:#1a2235;
+  --gold:#f5c842;--gold2:#fde68a;--mint:#34d399;--sky:#60c5fa;
+  --rose:#f87171;--lav:#a78bfa;--teal:#2dd4bf;--orange:#fb923c;
+  --green:#4ade80;--text:#f0f4f8;--muted:#7a8899;--border:rgba(255,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 100px;overflow-x:hidden;}
+body::before{content:"";position:fixed;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(245,200,66,0.07) 0%,transparent 65%);pointer-events:none;z-index:0;}
+body::after{content:"";position:fixed;bottom:-200px;left:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(52,211,153,0.05) 0%,transparent 65%);pointer-events:none;z-index:0;}
+
+/* ── HERO ── */
+.hero{width:100%;background:linear-gradient(160deg,#0d1a2e 0%,#06080f 60%);border-bottom:1px solid var(--border);padding:24px 20px 20px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(245,200,66,0.12) 0%,transparent 60%);pointer-events:none;}
+.hero-ar{font-family:"Scheherazade New",serif;font-size:clamp(22px,6vw,38px);color:var(--gold);direction:rtl;text-shadow:0 0 40px rgba(245,200,66,0.4);margin-bottom:5px;line-height:1.4;}
+.hero h1{font-family:"Fraunces",serif;font-size:clamp(20px,5vw,30px);font-weight:900;letter-spacing:-0.5px;}
+.hero h1 span{color:var(--gold);font-style:italic;}
+.hero p{color:var(--muted);font-size:12px;margin-top:4px;}
+
+/* ── DEDICATION ── */
+.ded{width:100%;background:linear-gradient(160deg,#0d1a2e,#0a1220);border-bottom:1px solid rgba(245,200,66,0.15);padding:24px 20px;text-align:center;position:relative;overflow:hidden;}
+.ded::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(245,200,66,0.08) 0%,transparent 70%);pointer-events:none;}
+.ded-bis{font-family:"Scheherazade New",serif;font-size:22px;color:var(--gold);text-shadow:0 0 20px rgba(245,200,66,0.4);margin-bottom:12px;direction:rtl;}
+.ded-from{font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px;}
+.ded-hassen{font-family:"Fraunces",serif;font-size:26px;font-weight:900;color:var(--gold);text-shadow:0 0 20px rgba(245,200,66,0.3);margin-bottom:8px;}
+.ded-div{font-size:11px;color:rgba(245,200,66,0.4);letter-spacing:8px;margin-bottom:8px;}
+.ded-to{font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;}
+.ded-girls{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.ded-girl{background:rgba(245,200,66,0.07);border:1px solid rgba(245,200,66,0.2);border-radius:18px;padding:14px 20px;transition:transform 0.3s;}
+.ded-girl:hover{transform:translateY(-3px);}
+.ded-flower{font-size:26px;margin-bottom:5px;}
+.ded-gname{font-family:"Fraunces",serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.ded-gar{font-family:"Scheherazade New",serif;font-size:18px;color:var(--gold);direction:rtl;}
+.ded-heart{font-size:22px;margin-top:6px;}
+.ded-quote{font-family:"Fraunces",serif;font-size:13px;color:var(--text);font-style:italic;line-height:1.6;max-width:360px;margin:0 auto 4px;border-left:3px solid var(--gold);padding-left:12px;text-align:left;}
+.ded-src{font-size:10px;color:var(--muted);padding-left:15px;text-align:left;margin-bottom:12px;}
+.ded-dua{font-size:12px;color:var(--gold);background:rgba(245,200,66,0.07);border:1px solid rgba(245,200,66,0.18);border-radius:50px;padding:7px 18px;display:inline-block;font-weight:500;}
+
+/* ── PLAYER SELECT ── */
+.player-sel{width:100%;max-width:520px;padding:14px 16px 0;position:relative;z-index:1;}
+.player-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 16px;}
+.player-title{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:600;margin-bottom:10px;}
+.player-btns{display:flex;gap:8px;}
+.pbtn{flex:1;padding:10px 8px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:center;}
+.pbtn .pico{font-size:20px;display:block;margin-bottom:3px;}
+.pbtn:hover{border-color:var(--gold);color:var(--gold);}
+.pbtn.active{background:var(--gold);border-color:var(--gold);color:#06080f;}
+.streak-display{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;}
+.streak-pill{display:flex;align-items:center;gap:5px;background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.2);border-radius:50px;padding:4px 12px;font-size:11px;color:var(--gold);font-weight:600;}
+
+/* ── NAV TABS ── */
+.nav-tabs{width:100%;max-width:520px;padding:12px 16px 0;position:relative;z-index:1;}
+.tabs-row{display:flex;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px;}
+.tab{flex:1;padding:8px 6px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-family:"DM Sans",sans-serif;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap;text-align:center;letter-spacing:0.02em;}
+.tab .tico{display:block;font-size:16px;margin-bottom:2px;}
+.tab.active{background:var(--gold);color:#06080f;}
+.tab:hover:not(.active){color:var(--gold);}
+
+/* ── SECTIONS ── */
+.section{display:none;width:100%;max-width:520px;padding:0 16px;position:relative;z-index:1;}
+.section.active{display:block;}
+
+/* ── CAT SCROLL ── */
+.cat-scroll{overflow-x:auto;padding:12px 0 0;scrollbar-width:none;}
+.cat-scroll::-webkit-scrollbar{display:none;}
+.cat-inner{display:flex;gap:8px;width:max-content;}
+.cat-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 12px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;transition:all 0.2s;min-width:66px;font-family:"DM Sans",sans-serif;}
+.cat-btn .cico{font-size:17px;}
+.cat-btn .cname{font-size:10px;font-weight:600;white-space:nowrap;}
+.cat-btn .ccnt{font-size:9px;opacity:0.5;}
+.cat-btn:hover{border-color:var(--gold);color:var(--gold);}
+.cat-btn.active{background:var(--gold);border-color:var(--gold);color:#06080f;}
+
+/* ── CARD ── */
+.card-wrap{padding:12px 0 0;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:20px 18px 16px;position:relative;overflow:hidden;min-height:320px;display:flex;flex-direction:column;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:22px 22px 0 0;}
+.c0::before{background:linear-gradient(90deg,#f5c842,#fde68a);}
+.c1::before{background:linear-gradient(90deg,#34d399,#60c5fa);}
+.c2::before{background:linear-gradient(90deg,#a78bfa,#f87171);}
+.c3::before{background:linear-gradient(90deg,#fb923c,#f5c842);}
+.c4::before{background:linear-gradient(90deg,#60c5fa,#34d399);}
+.c5::before{background:linear-gradient(90deg,#f87171,#a78bfa);}
+.c6::before{background:linear-gradient(90deg,#4ade80,#60c5fa);}
+.c7::before{background:linear-gradient(90deg,#fde68a,#fb923c);}
+.c8::before{background:linear-gradient(90deg,#2dd4bf,#a78bfa);}
+.c9::before{background:linear-gradient(90deg,#f5c842,#34d399);}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.card-lbl{font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:50px;}
+.card-num{font-size:11px;color:var(--muted);}
+.ar-hero{display:flex;align-items:center;justify-content:flex-end;gap:7px;direction:rtl;margin-bottom:5px;}
+.ar-big{font-family:"Scheherazade New",serif;font-size:clamp(32px,8vw,52px);font-weight:700;color:var(--text);line-height:1.3;text-shadow:0 0 25px rgba(245,200,66,0.12);}
+.translit{font-family:"Fraunces",serif;font-size:clamp(14px,3.5vw,19px);color:var(--gold);font-style:italic;margin-bottom:3px;}
+.meaning{font-size:12.5px;color:var(--muted);margin-bottom:10px;}
+.ex-box{background:rgba(255,255,255,0.03);border-left:3px solid;border-radius:0 10px 10px 0;padding:10px 12px;margin-bottom:9px;flex:1;}
+.ex-box em{font-style:normal;font-size:10px;opacity:0.4;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.07em;}
+.ex-ar-row{display:flex;align-items:center;justify-content:flex-end;gap:6px;direction:rtl;margin-bottom:3px;}
+.ex-ar{font-family:"Scheherazade New",serif;font-size:19px;color:var(--text);}
+.ex-tr{font-size:11.5px;color:var(--gold);font-style:italic;display:block;margin-bottom:2px;}
+.ex-en{font-size:11.5px;color:var(--muted);display:block;}
+.rule-box{background:rgba(52,211,153,0.05);border:1px solid rgba(52,211,153,0.15);border-radius:10px;padding:10px 12px;margin-bottom:9px;}
+.rule-ttl{font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--mint);font-weight:700;margin-bottom:5px;}
+.rule-txt{font-size:11.5px;color:var(--text);line-height:1.65;white-space:pre-line;}
+.vow-box{background:rgba(245,200,66,0.05);border:1px solid rgba(245,200,66,0.15);border-radius:10px;padding:10px 12px;margin-bottom:9px;}
+.vow-ttl{font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.vow-grid{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+.vow-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--card2);border-radius:9px;padding:7px 10px;min-width:48px;cursor:pointer;border:1px solid var(--border);transition:all 0.2s;}
+.vow-item:hover{border-color:var(--gold);background:rgba(245,200,66,0.08);}
+.vow-ar{font-family:"Scheherazade New",serif;font-size:22px;color:var(--text);}
+.vow-nm{font-size:9px;color:var(--muted);font-weight:600;}
+.vow-snd{font-size:9px;color:var(--gold);font-style:italic;}
+.form-grid{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;}
+.form-item{flex:1;min-width:60px;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:8px;text-align:center;}
+.form-ar{font-family:"Scheherazade New",serif;font-size:24px;color:var(--text);}
+.form-nm{font-size:9px;color:var(--muted);margin-top:2px;}
+.tip-row{font-size:11px;color:var(--muted);display:flex;align-items:flex-start;gap:6px;line-height:1.55;margin-top:auto;}
+.tip-row span{font-size:13px;flex-shrink:0;}
+
+/* ── NAV ROW ── */
+.nav-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0 0;}
+.nav-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;}
+.nav-btn:hover{border-color:var(--gold);background:rgba(245,200,66,0.1);transform:scale(1.05);}
+.dots{display:flex;gap:5px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--border);transition:all 0.3s;}
+.dot.active{background:var(--gold);transform:scale(1.6);}
+.dot.seen{background:var(--muted);}
+.got-btn{display:block;margin:10px auto 0;padding:7px 20px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.got-btn:hover{border-color:var(--mint);color:var(--mint);}
+.got-btn.done{border-color:var(--mint);color:var(--mint);background:rgba(52,211,153,0.08);}
+
+/* ── AUDIO PANEL ── */
+.audio-panel{margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px;}
+.audio-ttl{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:600;margin-bottom:9px;}
+.a-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;}
+.abtn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:50px;border:1px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;background:transparent;}
+.abtn.aw{border-color:rgba(245,200,66,0.4);color:var(--gold);}
+.abtn.aw:hover{background:rgba(245,200,66,0.1);}
+.abtn.as{border-color:rgba(96,197,250,0.4);color:var(--sky);}
+.abtn.as:hover{background:rgba(96,197,250,0.1);}
+.abtn.ae{border-color:rgba(52,211,153,0.4);color:var(--mint);}
+.abtn.ae:hover{background:rgba(52,211,153,0.1);}
+.audio-st{font-size:10px;color:var(--muted);font-style:italic;min-height:13px;margin-bottom:6px;}
+.rep-row{display:flex;align-items:center;gap:6px;}
+.rep-lbl{font-size:10px;color:var(--muted);}
+.rep-btns{display:flex;gap:4px;}
+.rbtn{padding:3px 9px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:"DM Sans",sans-serif;font-size:10px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.rbtn.active{background:rgba(245,200,66,0.15);border-color:var(--gold);color:var(--gold);}
+
+/* ── DAILY AYAH ── */
+.ayah-card{background:linear-gradient(135deg,#0d1a2e,#111827);border:1px solid rgba(245,200,66,0.2);border-radius:20px;padding:20px;margin-top:12px;text-align:center;}
+.ayah-badge{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);font-weight:700;margin-bottom:10px;}
+.ayah-ar{font-family:"Scheherazade New",serif;font-size:clamp(20px,5vw,28px);color:var(--text);direction:rtl;line-height:1.6;margin-bottom:8px;text-shadow:0 0 20px rgba(245,200,66,0.1);}
+.ayah-tr{font-family:"Fraunces",serif;font-size:13px;color:var(--gold);font-style:italic;margin-bottom:5px;}
+.ayah-en{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:6px;}
+.ayah-src{font-size:10px;color:rgba(245,200,66,0.5);font-weight:600;}
+.ayah-spk{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:6px 14px;border-radius:50px;border:1px solid rgba(245,200,66,0.3);background:transparent;color:var(--gold);font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:"DM Sans",sans-serif;}
+.ayah-spk:hover{background:rgba(245,200,66,0.1);}
+
+/* ── QUIZ ── */
+.quiz-section{padding:12px 0 0;}
+.quiz-player-row{display:flex;gap:8px;margin-bottom:12px;}
+.qpbtn{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:center;}
+.qpbtn .qpico{font-size:18px;display:block;margin-bottom:3px;}
+.qpbtn.sel{background:var(--gold);border-color:var(--gold);color:#06080f;}
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px 18px;text-align:center;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.quiz-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--mint));border-radius:22px 22px 0 0;}
+.quiz-q-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:600;margin-bottom:14px;}
+.quiz-ar{font-family:"Scheherazade New",serif;font-size:clamp(36px,9vw,56px);font-weight:700;color:var(--text);direction:rtl;line-height:1.3;margin-bottom:8px;text-shadow:0 0 30px rgba(245,200,66,0.15);}
+.quiz-hint{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:16px;}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:4px;}
+.qopt{padding:10px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:"DM Sans",sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;text-align:center;line-height:1.4;}
+.qopt:hover:not(:disabled){border-color:var(--gold);background:rgba(245,200,66,0.08);}
+.qopt.correct{background:rgba(52,211,153,0.15);border-color:var(--mint);color:var(--mint);}
+.qopt.wrong{background:rgba(248,113,113,0.15);border-color:var(--rose);color:var(--rose);}
+.qopt:disabled{cursor:default;}
+.quiz-result{margin-top:12px;font-size:14px;font-weight:600;min-height:20px;}
+.quiz-result.correct{color:var(--mint);}
+.quiz-result.wrong{color:var(--rose);}
+.quiz-next{display:block;margin:10px auto 0;padding:8px 22px;border-radius:50px;border:1px solid rgba(245,200,66,0.4);background:transparent;color:var(--gold);font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.quiz-next:hover{background:rgba(245,200,66,0.1);}
+.quiz-stats{display:flex;gap:10px;margin-bottom:12px;}
+.qstat{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;}
+.qstat .qsn{font-family:"Fraunces",serif;font-size:22px;font-weight:700;color:var(--gold);}
+.qstat .qsl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+
+/* ── CONFETTI / CELEBRATION ── */
+.confetti-wrap{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:999;display:none;}
+.confetti-wrap.show{display:block;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.conf-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:fall linear forwards;}
+.celebration{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);border:2px solid var(--gold);border-radius:24px;padding:28px 32px;text-align:center;z-index:1000;display:none;max-width:300px;width:90%;}
+.celebration.show{display:block;animation:popIn 0.4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{opacity:0;transform:translate(-50%,-50%) scale(0.5);}to{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+.cel-emoji{font-size:48px;margin-bottom:8px;}
+.cel-title{font-family:"Fraunces",serif;font-size:22px;font-weight:900;color:var(--gold);margin-bottom:6px;}
+.cel-msg{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px;}
+.cel-close{padding:8px 22px;border-radius:50px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-family:"DM Sans",sans-serif;font-size:12px;font-weight:600;cursor:pointer;}
+
+/* ── PROGRESS SECTION ── */
+.prog-wrap{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;}
+.prog-ttl{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:600;margin-bottom:12px;}
+.prog-item{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.prog-item:last-child{margin-bottom:0;}
+.prog-lbl{font-size:10px;color:var(--muted);width:110px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.prog-bg{flex:1;height:5px;background:var(--border);border-radius:10px;overflow:hidden;}
+.prog-bar{height:100%;border-radius:10px;transition:width 0.8s cubic-bezier(.34,1.56,.64,1);}
+.prog-ct{font-size:10px;color:var(--muted);width:30px;text-align:right;flex-shrink:0;}
+
+/* ── ISLAM SECTION ── */
+.islam-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 0;}
+.icat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.icat:hover{border-color:var(--gold);transform:translateY(-2px);}
+.icat.sel{border-color:var(--gold);background:rgba(245,200,66,0.06);}
+.icat-ico{font-size:26px;margin-bottom:6px;}
+.icat-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.icat-cnt{font-size:10px;color:var(--muted);}
+.islam-cards{padding:10px 0 0;}
+.icard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px 16px;margin-bottom:10px;display:none;}
+.icard.active{display:block;}
+.icard-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.icard-ico{font-size:28px;}
+.icard-title{font-family:"Fraunces",serif;font-size:17px;font-weight:700;color:var(--gold);}
+.icard-sub{font-size:11px;color:var(--muted);}
+.icard-ar{font-family:"Scheherazade New",serif;font-size:clamp(18px,4vw,24px);color:var(--text);direction:rtl;text-align:right;margin-bottom:5px;line-height:1.5;}
+.icard-tr{font-family:"Fraunces",serif;font-size:13px;color:var(--gold);font-style:italic;margin-bottom:3px;}
+.icard-en{font-size:12.5px;color:var(--text);line-height:1.6;margin-bottom:8px;}
+.icard-note{font-size:11.5px;color:var(--muted);line-height:1.55;background:rgba(255,255,255,0.03);border-radius:8px;padding:8px 10px;}
+.icard-divider{border:none;border-top:1px solid var(--border);margin:10px 0;}
+.back-btn{display:inline-flex;align-items:center;gap:5px;margin-bottom:10px;padding:6px 14px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.back-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── INLINE SPEAKER ── */
+.spk{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;border:1px solid rgba(245,200,66,0.3);background:rgba(245,200,66,0.07);color:var(--gold);font-size:12px;cursor:pointer;transition:all 0.18s;vertical-align:middle;margin-left:6px;flex-shrink:0;padding:0;}
+.spk:hover{background:rgba(245,200,66,0.2);transform:scale(1.1);border-color:var(--gold);}
+.spk.sl{border-color:rgba(96,197,250,0.3);background:rgba(96,197,250,0.07);color:var(--sky);}
+.spk.sl:hover{background:rgba(96,197,250,0.2);}
+.spk.spin{animation:spn 0.6s linear infinite;}
+@keyframes spn{to{transform:rotate(360deg) scale(1.1);}}
+
+/* ── CARD ANIMATIONS ── */
+.card.sol{animation:sol 0.22s ease forwards;}
+.card.sor{animation:sor 0.22s ease forwards;}
+.card.sir{animation:sir 0.28s cubic-bezier(.34,1.56,.64,1) forwards;}
+.card.sil{animation:sil 0.28s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes sol{to{opacity:0;transform:translateX(-50px) rotate(-2deg);}}
+@keyframes sor{to{opacity:0;transform:translateX(50px) rotate(2deg);}}
+@keyframes sir{from{opacity:0;transform:translateX(50px) rotate(2deg);}to{opacity:1;transform:none;}}
+@keyframes sil{from{opacity:0;transform:translateX(-50px) rotate(-2deg);}to{opacity:1;transform:none;}}
+/* ── INSTALL BANNER ── */
+.install-banner{
+  position:fixed;bottom:0;left:0;right:0;z-index:2000;
+  background:linear-gradient(135deg,#0d1a2e,#141b26);
+  border-top:1px solid rgba(245,200,66,0.3);
+  padding:14px 18px 22px;
+  display:flex;align-items:center;gap:12px;
+  animation:slideUp 0.4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 -4px 30px rgba(0,0,0,0.5);
+}
+.install-banner.hidden{display:none;}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.install-ico{font-size:36px;flex-shrink:0;}
+.install-text{flex:1;}
+.install-title{font-family:"Fraunces",serif;font-size:15px;font-weight:700;color:var(--gold);margin-bottom:2px;}
+.install-sub{font-size:11px;color:var(--muted);line-height:1.4;}
+.install-btns{display:flex;flex-direction:column;gap:6px;flex-shrink:0;}
+.install-yes{padding:8px 14px;border-radius:50px;border:none;background:var(--gold);color:#06080f;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.install-no{padding:6px 14px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:"DM Sans",sans-serif;font-size:11px;cursor:pointer;}
+
+/* ── OFFLINE BADGE ── */
+.offline-badge{position:fixed;top:10px;right:10px;z-index:3000;background:rgba(248,113,113,0.9);color:white;font-size:10px;font-weight:700;padding:4px 10px;border-radius:50px;display:none;}
+.offline-badge.show{display:block;}
+
+/* Safe area padding for iPhone notch */
+body{padding-bottom:max(100px, env(safe-area-inset-bottom));}
+</style>
+</head>
+<body>
+
+<!-- OFFLINE BADGE -->
+<div class="offline-badge" id="offlineBadge">📵 Offline</div>
+
+<!-- INSTALL BANNER -->
+<div class="install-banner hidden" id="installBanner">
+  <div class="install-ico">🕌</div>
+  <div class="install-text">
+    <div class="install-title">Install Family Quran App</div>
+    <div class="install-sub">Add to home screen — works offline, no browser needed!</div>
+  </div>
+  <div class="install-btns">
+    <button class="install-yes" onclick="installApp()">Install ✨</button>
+    <button class="install-no" onclick="dismissInstall()">Later</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <h1>Quran & <span>Islam</span></h1>
+  <p>Learn, grow, and connect with Allah — step by step 🌙</p>
+</div>
+
+<!-- DEDICATION -->
+<div class="ded">
+  <div class="ded-bis">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <div class="ded-from">A gift made with love by</div>
+  <div class="ded-hassen">Hassan</div>
+  <div class="ded-div">✦ ✦ ✦</div>
+  <div class="ded-to">For his beloved wife &amp; daughters</div>
+  <div class="ded-girls">
+    <div class="ded-girl" style="border-color:rgba(251,113,133,0.35);background:rgba(251,113,133,0.07)">
+      <div class="ded-flower">💐</div>
+      <div class="ded-gname" style="color:#fb7185">Foziya</div>
+      <div class="ded-gar" style="color:#fb7185">فَوْزِيَّة</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:0.06em;text-transform:uppercase">Wife</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+      <div class="ded-heart">❤️</div>
+      <div style="font-size:10px;color:var(--muted)">Our<br>Family</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div class="ded-girl" style="padding:10px 16px;">
+        <div class="ded-flower" style="font-size:20px;margin-bottom:3px">🌸</div>
+        <div class="ded-gname" style="font-size:15px">Jumana</div>
+        <div class="ded-gar" style="font-size:15px">جُمَانَة</div>
+      </div>
+      <div class="ded-girl" style="padding:10px 16px;">
+        <div class="ded-flower" style="font-size:20px;margin-bottom:3px">🌺</div>
+        <div class="ded-gname" style="font-size:15px">Haniya</div>
+        <div class="ded-gar" style="font-size:15px">هَنِيَّة</div>
+      </div>
+    </div>
+  </div>
+  <div class="ded-quote">"The best of you are those who learn the Quran and teach it."</div>
+  <div class="ded-src">— Prophet Muhammad ﷺ (Sahih Al-Bukhari)</div>
+  <div class="ded-dua">May Allah fill this family with Quran, love & barakah 🌙</div>
+</div>
+
+<!-- PLAYER SELECT -->
+<div class="player-sel">
+  <div class="player-box">
+    <div class="player-title">👧 Who is learning today?</div>
+    <div class="player-btns">
+      <button class="pbtn active" id="pb1" onclick="setPlayer(1)"><span class="pico">🌸</span>Jumana</button>
+      <button class="pbtn" id="pb2" onclick="setPlayer(2)"><span class="pico">🌺</span>Haniya</button>
+      <button class="pbtn" id="pb3" onclick="setPlayer(3)"><span class="pico">💐</span>Foziya</button>
+      <button class="pbtn" id="pb4" onclick="setPlayer(4)"><span class="pico">👨</span>Hassan</button>
+    </div>
+    <div class="streak-display" id="streakDisplay"></div>
+  </div>
+</div>
+
+<!-- MAIN NAVIGATION TABS -->
+<div class="nav-tabs">
+  <div class="tabs-row">
+    <button class="tab active" onclick="showSection('learn')" id="tab-learn"><span class="tico">📖</span>Learn</button>
+    <button class="tab" onclick="showSection('quiz')" id="tab-quiz"><span class="tico">🎯</span>Quiz</button>
+    <button class="tab" onclick="showSection('islam')" id="tab-islam"><span class="tico">🕌</span>Islam</button>
+    <button class="tab" onclick="showSection('progress')" id="tab-progress"><span class="tico">📊</span>Progress</button>
+  </div>
+</div>
+
+<!-- DAILY AYAH always visible -->
+<div style="width:100%;max-width:520px;padding:10px 16px 0;position:relative;z-index:1;" id="dailyAyahWrap">
+  <div class="ayah-card" id="dailyAyah"></div>
+</div>
+
+<!-- ════ LEARN SECTION ════ -->
+<div class="section active" id="sec-learn">
+  <!-- Level tabs -->
+  <div style="margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;" id="levelTabsEl"></div>
+  <!-- Cat scroll -->
+  <div class="cat-scroll"><div class="cat-inner" id="catInner"></div></div>
+  <!-- Card -->
+  <div class="card-wrap"><div class="card" id="mainCard"></div></div>
+  <!-- Nav -->
+  <div class="nav-row">
+    <button class="nav-btn" onclick="navCard(-1)">←</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" onclick="navCard(1)">→</button>
+  </div>
+  <button class="got-btn" id="gotBtn" onclick="markLearned()">✓ Got it!</button>
+  <!-- Audio -->
+  <div class="audio-panel" style="margin-top:10px;">
+    <div class="audio-ttl">🔊 Audio Practice</div>
+    <div class="a-btns">
+      <button class="abtn aw" onclick="spkWord()">🔊 Hear</button>
+      <button class="abtn as" onclick="spkSlow()">🐢 Slow</button>
+      <button class="abtn ae" onclick="spkEx()">💬 Sentence</button>
+    </div>
+    <div class="audio-st" id="audioSt">Tap to hear pronunciation</div>
+    <div class="rep-row"><span class="rep-lbl">Repeat:</span>
+      <div class="rep-btns">
+        <button class="rbtn active" onclick="setRep(1,this)">1×</button>
+        <button class="rbtn" onclick="setRep(2,this)">2×</button>
+        <button class="rbtn" onclick="setRep(3,this)">3×</button>
+        <button class="rbtn" onclick="setRep(5,this)">5×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ QUIZ SECTION ════ -->
+<div class="section" id="sec-quiz">
+  <div class="quiz-section">
+    <div style="margin-bottom:10px;">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px;">Quiz Player</div>
+      <div class="quiz-player-row">
+        <button class="qpbtn sel" id="qpb1" onclick="setQuizPlayer(1)"><span class="qpico">🌸</span>Jumana</button>
+        <button class="qpbtn" id="qpb2" onclick="setQuizPlayer(2)"><span class="qpico">🌺</span>Haniya</button>
+        <button class="qpbtn" id="qpb3" onclick="setQuizPlayer(3)"><span class="qpico">💐</span>Foziya</button>
+        <button class="qpbtn" id="qpb4" onclick="setQuizPlayer(4)"><span class="qpico">👨</span>Hassan</button>
+      </div>
+    </div>
+    <div class="quiz-stats">
+      <div class="qstat"><div class="qsn" id="qScore">0</div><div class="qsl">Score</div></div>
+      <div class="qstat"><div class="qsn" id="qStreak">0</div><div class="qsl">Streak 🔥</div></div>
+      <div class="qstat"><div class="qsn" id="qBest">0</div><div class="qsl">Best</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:8px;">Quiz Type</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="quizTypeRow"></div>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+    <div style="text-align:center;"><button class="quiz-next" id="quizNextBtn" onclick="nextQuiz()" style="display:none;">Next Question →</button></div>
+  </div>
+</div>
+
+<!-- ════ ISLAM SECTION ════ -->
+<div class="section" id="sec-islam">
+  <div id="islamCatView">
+    <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-top:14px;margin-bottom:10px;">📚 Topics</div>
+    <div class="islam-cats" id="islamCatsEl"></div>
+  </div>
+  <div id="islamDetailView" style="display:none;padding-top:12px;">
+    <button class="back-btn" onclick="showIslamCats()">← Back to Topics</button>
+    <div id="islamDetailContent"></div>
+  </div>
+</div>
+
+<!-- ════ PROGRESS SECTION ════ -->
+<div class="section" id="sec-progress">
+  <div style="padding-top:14px;">
+    <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:600;margin-bottom:10px;">All Players</div>
+    <div id="allPlayerProgress"></div>
+  </div>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-wrap" id="confettiWrap"></div>
+<div class="celebration" id="celebration">
+  <div class="cel-emoji" id="celEmoji">🎉</div>
+  <div class="cel-title" id="celTitle">Amazing!</div>
+  <div class="cel-msg" id="celMsg">You did it!</div>
+  <button class="cel-close" onclick="closeCelebration()">Continue ✨</button>
+</div>
+
+<script>
+// ═══════════════ DATA ═══════════════
+const levels=[
+  {id:'letters',label:'① Letters',icon:'أ'},
+  {id:'vowels',label:'② Vowels',icon:'◌'},
+  {id:'rules',label:'③ Tajweed',icon:'🎵'},
+  {id:'words',label:'④ Vocab',icon:'📖'},
+  {id:'surahs',label:'⑤ Surahs',icon:'🕌'},
+];
+
+const allCats={
+letters:[
+  {key:'ltr1',ico:'أ',name:'Letters 1-9',colorIdx:0,label:'أ Letters 1-9',labelBg:'rgba(245,200,66,0.15)',labelColor:'#f5c842',borderColor:'#f5c842',cards:[
+    {ar:'أ',tr:'Alef',mn:'Vowel carrier — A/U/I or silent',ex:{ar:'أَحَدٌ',tr:'Ahadun',en:'One — Surah Al-Ikhlas 112:1'},tip:'Alef carries vowel marks. Without a mark it can be silent.',extra:'forms',fd:{iso:'ا',beg:'ا',mid:'ـا',end:'ـا',note:'Alef does NOT connect to the next letter.'}},
+    {ar:'بَ',tr:'Ba',mn:'"B" like "boy"',ex:{ar:'بِسْمِ اللَّهِ',tr:'Bismillah',en:'In the name of Allah'},tip:'ONE dot below. Never skip dots in Quran script!',extra:'forms',fd:{iso:'ب',beg:'بـ',mid:'ـبـ',end:'ـب',note:'Connects on both sides in the middle of a word.'}},
+    {ar:'تَ',tr:'Ta',mn:'"T" like "table"',ex:{ar:'تَوَّابٌ',tr:'Tawwabun',en:'The Ever-Returning — Al-Baqarah 2:37'},tip:'TWO dots ABOVE. Same shape as ب — only dots differ!',extra:'forms',fd:{iso:'ت',beg:'تـ',mid:'ـتـ',end:'ـت',note:'Same shape family as ب and ث.'}},
+    {ar:'ثَ',tr:'Tha',mn:'"TH" like "think"',ex:{ar:'ثُمَّ',tr:'Thumma',en:'Then — common Quran connector'},tip:'THREE dots above. Tongue touches upper teeth.',extra:'forms',fd:{iso:'ث',beg:'ثـ',mid:'ـثـ',end:'ـث',note:'Count dots carefully: ب=1below, ت=2above, ث=3above.'}},
+    {ar:'جَ',tr:'Jim',mn:'"J" like "jump"',ex:{ar:'جَنَّةٌ',tr:'Jannatun',en:'Paradise — most repeated Quran word'},tip:'ONE dot inside a curve. Jannah (Paradise) starts with this!',extra:'forms',fd:{iso:'ج',beg:'جـ',mid:'ـجـ',end:'ـج',note:'ج ح خ share same skeleton — dots distinguish them.'}},
+    {ar:'حَ',tr:'Ha',mn:'Breathy H — deep exhale (no English equiv.)',ex:{ar:'حَمْدٌ',tr:'Hamdun',en:'Praise — in Alhamdulillah'},tip:'NO dot. Breathe out heavily — like fogging a mirror.',extra:'forms',fd:{iso:'ح',beg:'حـ',mid:'ـحـ',end:'ـح',note:'Never confuse ح (no dot) with خ (dot above).'}},
+    {ar:'خَ',tr:'Kha',mn:'"KH" like Scottish "loch"',ex:{ar:'خَيْرٌ',tr:'Khayrun',en:'Good — خير الناس = the best of people'},tip:'ONE dot above. Soft gargling from back of throat.',extra:'forms',fd:{iso:'خ',beg:'خـ',mid:'ـخـ',end:'ـخ',note:'Same skeleton as ج and ح.'}},
+    {ar:'دَ',tr:'Dal',mn:'"D" like "door"',ex:{ar:'دِينٌ',tr:'Dinun',en:'Religion — يوم الدين = Day of Judgment'},tip:'Non-connecting letter — does not connect to next letter.',extra:'forms',fd:{iso:'د',beg:'د',mid:'ـد',end:'ـد',note:'Non-connectors: ا د ذ ر ز و — memorize these 6!'}},
+    {ar:'ذَ',tr:'Dhal',mn:'"DH" like "the" or "this"',ex:{ar:'ذَلِكَ',tr:'Dhalika',en:'That — ذلك الكتاب = That is the Book (2:2)'},tip:'ONE dot above. Non-connecting like د.',extra:'forms',fd:{iso:'ذ',beg:'ذ',mid:'ـذ',end:'ـذ',note:'Non-connector. Same shape as د but with a dot.'}},
+  ]},
+  {key:'ltr2',ico:'رَ',name:'Letters 10-18',colorIdx:1,label:'رَ Letters 10-18',labelBg:'rgba(52,211,153,0.15)',labelColor:'#34d399',borderColor:'#34d399',cards:[
+    {ar:'رَ',tr:'Ra',mn:'Slightly rolled R',ex:{ar:'رَحْمَةٌ',tr:'Rahmatun',en:'Mercy — رحمة الله = the mercy of Allah'},tip:'Non-connector. Slightly rolled — heavier than English R.',extra:'forms',fd:{iso:'ر',beg:'ر',mid:'ـر',end:'ـر',note:'Non-connector. With Sukun: pronounced clearly.'}},
+    {ar:'زَ',tr:'Zay',mn:'"Z" like "zero"',ex:{ar:'زَكَاةٌ',tr:'Zakatun',en:'Purification tax — one of the 5 pillars'},tip:'ONE dot above. Non-connector — same skeleton as ر.',extra:'forms',fd:{iso:'ز',beg:'ز',mid:'ـز',end:'ـز',note:'Same shape as ر but with a dot.'}},
+    {ar:'سَ',tr:'Sin',mn:'"S" like "sun"',ex:{ar:'سُبْحَانَ',tr:'Subhana',en:'Glory be to — Subhanallah'},tip:'Three bumps, no dots. Sister to ش (three dots above).',extra:'forms',fd:{iso:'س',beg:'سـ',mid:'ـسـ',end:'ـس',note:'ش adds three dots above same shape.'}},
+    {ar:'شَ',tr:'Shin',mn:'"SH" like "ship"',ex:{ar:'شَيْءٌ',tr:"Shay'un",en:'Thing — كل شيء = everything'},tip:'THREE dots above the sin shape.',extra:'forms',fd:{iso:'ش',beg:'شـ',mid:'ـشـ',end:'ـش',note:'Three dots above distinguishes ش from س.'}},
+    {ar:'صَ',tr:'Sad',mn:'Heavy "S" — emphatic, mouth rounds',ex:{ar:'صِرَاطٌ',tr:'Siratun',en:'Path — الصراط المستقيم = straight path (Fatiha)'},tip:'Emphatic letter — vowels around it sound deeper.',extra:'forms',fd:{iso:'ص',beg:'صـ',mid:'ـصـ',end:'ـص',note:'Emphatic letters: ص ض ط ظ'}},
+    {ar:'ضَ',tr:'Dad',mn:'Heavy "D" — unique to Arabic',ex:{ar:'ضَالِّينَ',tr:'Daalleen',en:'Those who went astray — last word of Fatiha'},tip:'Arabic is called "the language of Daad (ض)"!',extra:'forms',fd:{iso:'ض',beg:'ضـ',mid:'ـضـ',end:'ـض',note:'Tongue presses entire roof of mouth.'}},
+    {ar:'طَ',tr:'Ta heavy',mn:'Heavy emphatic "T"',ex:{ar:'طَرِيقٌ',tr:'Tariqun',en:'Road/Path'},tip:'Heavier, more resonant T. Same position as ت but with more pressure.',extra:'forms',fd:{iso:'ط',beg:'طـ',mid:'ـطـ',end:'ـط',note:'ط and ظ are emphatic — practice slowly.'}},
+    {ar:'ظَ',tr:'Dha heavy',mn:'Heavy "DH" — emphatic',ex:{ar:'ظَالِمٌ',tr:'Dhalimun',en:'Oppressor — important Quran concept'},tip:'Heavy version of ذ. Tongue between teeth with emphasis.',extra:'forms',fd:{iso:'ظ',beg:'ظـ',mid:'ـظـ',end:'ـظ',note:'One of the hardest letters.'}},
+    {ar:'عَ',tr:"'Ayn",mn:'Deep throat vowel — unique to Arabic',ex:{ar:'عَالَمِينَ',tr:"'Alamin",en:'Worlds — رب العالمين = Lord of all worlds'},tip:'Deep constriction in throat — like a squeezed vowel.',extra:'forms',fd:{iso:'ع',beg:'عـ',mid:'ـعـ',end:'ـع',note:'ع and غ share a skeleton. ع=no dot, غ=dot above.'}},
+  ]},
+  {key:'ltr3',ico:'فَ',name:'Letters 19-28',colorIdx:2,label:'فَ Letters 19-28',labelBg:'rgba(167,139,250,0.15)',labelColor:'#a78bfa',borderColor:'#a78bfa',cards:[
+    {ar:'غَ',tr:'Ghayn',mn:'"GH" — gargling or French R',ex:{ar:'غَفُورٌ',tr:'Ghafurun',en:'All-Forgiving — one of Allah\'s names'},tip:'ONE dot above ع shape. Soft gargle from back of throat.',extra:'forms',fd:{iso:'غ',beg:'غـ',mid:'ـغـ',end:'ـغ',note:'Same shape as ع but with a dot above.'}},
+    {ar:'فَ',tr:'Fa',mn:'"F" like "far"',ex:{ar:'فَلَاحٌ',tr:'Falahun',en:'Success — حي على الفلاح in Adhan'},tip:'ONE dot above. Round shape with dot on top.',extra:'forms',fd:{iso:'ف',beg:'فـ',mid:'ـفـ',end:'ـف',note:'ف (1 dot) vs ق (2 dots) — look carefully!'}},
+    {ar:'قَ',tr:'Qaf',mn:'Deep "Q" — very back of throat',ex:{ar:'قُرْآنٌ',tr:'Quranun',en:'The Quran itself!'},tip:'Different from K — made at very back of throat.',extra:'forms',fd:{iso:'ق',beg:'قـ',mid:'ـقـ',end:'ـق',note:'TWO dots above. Compare: ف (1 dot) vs ق (2 dots).'}},
+    {ar:'كَ',tr:'Kaf',mn:'"K" like "key"',ex:{ar:'كِتَابٌ',tr:'Kitabun',en:'Book — الكتاب = The Book (Quran)'},tip:'Regular K sound. Connects on both sides.',extra:'forms',fd:{iso:'ك',beg:'كـ',mid:'ـكـ',end:'ـك',note:'Sometimes has a diagonal mark inside — just script style.'}},
+    {ar:'لَ',tr:'Lam',mn:'"L" like "light"',ex:{ar:'اللَّهُ',tr:'Allah',en:'Allah — the Lam is crucial here!'},tip:'ل is everywhere in the Quran. الـ (the) and لله (for Allah).',extra:'forms',fd:{iso:'ل',beg:'لـ',mid:'ـلـ',end:'ـل',note:'Lam + Alef = لا — a special required ligature.'}},
+    {ar:'مَ',tr:'Meem',mn:'"M" like "moon"',ex:{ar:'مُحَمَّدٌ',tr:'Muhammadun',en:'Muhammad ﷺ — the blessed Prophet name'},tip:'م is one of the most common letters in the Quran.',extra:'forms',fd:{iso:'م',beg:'مـ',mid:'ـمـ',end:'ـم',note:'Very common — practice it well.'}},
+    {ar:'نَ',tr:'Noon',mn:'"N" like "noon"',ex:{ar:'نُورٌ',tr:'Nurun',en:'Light — الله نور السماوات (24:35)'},tip:'ONE dot above. Noon Sakinah has special Tajweed rules!',extra:'forms',fd:{iso:'ن',beg:'نـ',mid:'ـنـ',end:'ـن',note:'Noon Sakinah triggers: Izhar, Idgham, Iqlab, Ikhfa.'}},
+    {ar:'هَ',tr:'Ha light',mn:'Light "H" like English "he"',ex:{ar:'هُدىً',tr:'Hudan',en:'Guidance — هدى للمتقين (Al-Baqarah 2:2)'},tip:'Light H. Has 4 different forms — trickiest letter shapes!',extra:'forms',fd:{iso:'ه',beg:'هـ',mid:'ـهـ',end:'ـه',note:'ه has the most varied forms of any letter.'}},
+    {ar:'وَ',tr:'Waw',mn:'"W" sound or long "OO" vowel',ex:{ar:'وَاللَّهُ',tr:'Wallahu',en:'And Allah — و (and) most common word in Quran!'},tip:'Non-connecting. Serves as consonant W AND long vowel "oo".',extra:'forms',fd:{iso:'و',beg:'و',mid:'ـو',end:'ـو',note:'Non-connector. As vowel: ـُو = long oo-sound.'}},
+    {ar:'يَ',tr:'Ya',mn:'"Y" sound or long "EE" vowel',ex:{ar:'يَوْمَ الدِّينِ',tr:'Yawmad-Din',en:'Day of Judgment — from Al-Fatiha'},tip:'TWO dots below. Consonant Y and long vowel ee.',extra:'forms',fd:{iso:'ي',beg:'يـ',mid:'ـيـ',end:'ـي',note:'Final ي sometimes written as ى (no dots) — same letter!'}},
+  ]},
+],
+vowels:[
+  {key:'vow1',ico:'◌َ',name:'Short Vowels',colorIdx:3,label:'◌ Short Vowels',labelBg:'rgba(251,146,60,0.15)',labelColor:'#fb923c',borderColor:'#fb923c',cards:[
+    {ar:'بَ',tr:'Ba — Fatha',mn:'Short "A" — like "bad"',ex:{ar:'بَسْمَلَة',tr:'Basmala',en:'Saying Bismillah — Fatha on Ba = "ba"'},tip:'Fatha (ـَ) is a small diagonal line ABOVE the letter. Most common vowel.',extra:'vowel',vi:[{ar:'بَ',nm:'ba',snd:'ba'},{ar:'تَ',nm:'ta',snd:'ta'},{ar:'نَ',nm:'na',snd:'na'},{ar:'مَ',nm:'ma',snd:'ma'}]},
+    {ar:'بِ',tr:'Bi — Kasra',mn:'Short "I" — like "bit"',ex:{ar:'بِسْمِ اللَّهِ',tr:'Bismi-llah',en:'In the name of Allah — بسم has kasra under Ba'},tip:'Kasra (ـِ) is a small line BELOW the letter. Short "i" sound.',extra:'vowel',vi:[{ar:'بِ',nm:'bi',snd:'bi'},{ar:'تِ',nm:'ti',snd:'ti'},{ar:'نِ',nm:'ni',snd:'ni'},{ar:'مِ',nm:'mi',snd:'mi'}]},
+    {ar:'بُ',tr:'Bu — Damma',mn:'Short "U" — like "put"',ex:{ar:'قُلْ هُوَ اللَّهُ أَحَدٌ',tr:'Qul Huwallahu Ahad',en:'Say: He is Allah the One — Surah Ikhlas'},tip:'Damma (ـُ) is a small curl ABOVE the letter. Short "u" sound.',extra:'vowel',vi:[{ar:'بُ',nm:'bu',snd:'bu'},{ar:'تُ',nm:'tu',snd:'tu'},{ar:'نُ',nm:'nu',snd:'nu'},{ar:'مُ',nm:'mu',snd:'mu'}]},
+    {ar:'بْ',tr:'B — Sukun',mn:'No vowel — letter is stopped',ex:{ar:'قُلْ',tr:'Qul',en:'Say! — Lam has sukun (لْ) — no vowel after'},tip:'Sukun (ـْ) is a small circle above. STOP — no vowel. Pronounce and stop.',extra:'vowel',vi:[{ar:'قُلْ',nm:'Qul',snd:'qul'},{ar:'مِنْ',nm:'Min',snd:'min'},{ar:'لَمْ',nm:'Lam',snd:'lam'},{ar:'عَنْ',nm:"An",snd:'an'}]},
+    {ar:'بّ',tr:'Bb — Shadda',mn:'Double letter — hold the sound twice',ex:{ar:'الرَّحْمَنِ',tr:'Ar-Rahmani',en:'The Most Merciful — Ra has Shadda (رَّ = rr)'},tip:'Shadda (ـّ) is a tiny "w" shape above. Letter is doubled — hold 2x.',extra:'vowel',vi:[{ar:'رَّ',nm:'rr',snd:'rra'},{ar:'لَّ',nm:'ll',snd:'lla'},{ar:'نَّ',nm:'nn',snd:'nna'},{ar:'مَّ',nm:'mm',snd:'mma'}]},
+  ]},
+  {key:'vow2',ico:'آ',name:'Long Vowels',colorIdx:4,label:'آ Long Vowels & Tanween',labelBg:'rgba(96,197,250,0.15)',labelColor:'#60c5fa',borderColor:'#60c5fa',cards:[
+    {ar:'بَا',tr:'Baa — Long A',mn:'Long "AA" — Fatha + Alef (2 beats)',ex:{ar:'كِتَابٌ',tr:'Kitaabun',en:'Book — Alef after Ta makes A long'},tip:'Long vowels = 2x the length. Fatha + Alef = "aa". Count 2 beats!',extra:'rule',rt:'Short vowel: 1 beat\nLong vowel: 2 beats\n\nFatha (ـَ) + Alef (ا) = long AA\nكَا = kaa · رَا = raa · مَا = maa'},
+    {ar:'بِي',tr:'Bee — Long I',mn:'Long "EE" — Kasra + Ya (2 beats)',ex:{ar:'رَحِيمٌ',tr:'Raheemun',en:'Most Merciful — يم has long EE sound'},tip:'Kasra + Ya = long "ee" like "see". Count 2 beats.',extra:'rule',rt:'Kasra (ـِ) + Ya (ي) = long EE\nدِين (Deen) = Religion\nفِي (Fee) = In/Within\nرَحِيم (Raheem) = Merciful'},
+    {ar:'بُو',tr:'Boo — Long U',mn:'Long "OO" — Damma + Waw (2 beats)',ex:{ar:'نُورٌ',tr:'Nuurun',en:'Light — Waw after Noon makes U long'},tip:'Damma + Waw = long "oo" like "moon". Count 2 beats.',extra:'rule',rt:'Damma (ـُ) + Waw (و) = long OO\nنُور (Noor) = Light\nرَسُول (Rasool) = Messenger'},
+    {ar:'بًا',tr:'Tanween',mn:'"-an/-in/-un" — adds N sound at end',ex:{ar:'كِتَابٌ',tr:'Kitaabun',en:'A book — Tanween adds -un ending'},tip:'Tanween = double vowel marks = adds "n". Three types: ًا (an) ٍ (in) ٌ (un).',extra:'vowel',vi:[{ar:'ـًا',nm:'-an',snd:'-an'},{ar:'ـٍ',nm:'-in',snd:'-in'},{ar:'ـٌ',nm:'-un',snd:'-un'},{ar:'أَحَدٌ',nm:'ahadun',snd:'ahadun'}]},
+    {ar:'لا',tr:'Lam-Alef',mn:'Special ligature — always join',ex:{ar:'لَا إِلَهَ إِلَّا اللَّهُ',tr:'La ilaha illa-llah',en:'There is no god but Allah — the Shahadah'},tip:'ل + ا always merge into لا. This is mandatory!',extra:'rule',rt:'Ligature: ل + ا = لا (always)\n\nIn Shahadah:\nلَا إِلَهَ إِلَّا اللَّهُ\nLa ilaha illa-llah\n"There is no god but Allah"'},
+  ]},
+],
+rules:[
+  {key:'tj1',ico:'نْ',name:'Noon Rules',colorIdx:5,label:'نْ Noon Sakinah',labelBg:'rgba(248,113,113,0.15)',labelColor:'#f87171',borderColor:'#f87171',cards:[
+    {ar:'إِظْهَار',tr:'Izhar — Clear',mn:'Noon is pronounced clearly',ex:{ar:'مِنْ عِلْمٍ',tr:"Min 'ilmin",en:'From knowledge — Noon is clear before ع'},tip:'IZHAR letters: أ ه ع غ ح خ — Noon pronounced clearly before these.',extra:'rule',rt:'IZHAR Letters: أ ه ع غ ح خ\nMemory: "Ahh every good khitab"\n\nExample: مِنْ + عِلْم\nThe Noon is heard clearly.'},
+    {ar:'إِدْغَام',tr:'Idgham — Merging',mn:'Noon merges into next letter',ex:{ar:'مَنْ يَعْمَلْ',tr:"Man ya'mal",en:'Whoever does — Noon merges into Ya'},tip:'IDGHAM letters: ي ر م ل و ن — Noon disappears and merges.',extra:'rule',rt:'IDGHAM Letters: ي ر م ل و ن\nMemory word: يَرمَلون\n\nWith Ghunna: ي و م ن\nWithout Ghunna: ر ل\n\nExample: مِنْ + مَاء = مِمَّاء'},
+    {ar:'إِقْلَاب',tr:'Iqlab — Flip',mn:'Noon changes to Meem before Ba',ex:{ar:'مِنْ بَعْدِ',tr:"Mim ba'di",en:'After — مِنْ بَعْد sounds like مِم بَعْد'},tip:'ONLY before ب (Ba). Noon becomes a hidden Meem with Ghunna.',extra:'rule',rt:'IQLAB: نْ + ب = hidden meem (م̃)\nOnly ONE letter triggers this: ب\n\nExample: مِنْ + بَعْد\nSounds like: مِمْ بَعْد (nasal)'},
+    {ar:'إِخْفَاء',tr:'Ikhfa — Hiding',mn:'Noon is "hidden" between clear and merged',ex:{ar:'مِنْ كُلِّ',tr:'Min kulli',en:'From every — Noon before Kaf is hidden/nasal'},tip:'IKHFA: all remaining 15 letters. Noon partially hidden with nasal buzz.',extra:'rule',rt:'IKHFA Letters: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ\n\nNasal "ng" sound bridges the Noon.\nTongue does NOT touch the roof.\n\nExample: مِنْ + كُلّ = Noon is hidden+nasal'},
+  ]},
+  {key:'tj2',ico:'مَدّ',name:'Madd Rules',colorIdx:1,label:'مَدّ Elongation',labelBg:'rgba(52,211,153,0.15)',labelColor:'#34d399',borderColor:'#34d399',cards:[
+    {ar:'مَدٌّ طَبِيعِي',tr:"Madd Tabee'i",mn:'Natural Madd — 2 beats always',ex:{ar:'قَالَ',tr:'Qaala',en:'He said — Alef after Qaf = 2 beat elongation'},tip:'Natural Madd = the foundation. Long vowels with nothing after = 2 beats.',extra:'rule',rt:'RULE: Long vowel + no Hamza/Sukun = 2 beats\n\nقَالَ (Qaala) — 2 beats AA\nفِي (Fee) — 2 beats EE\nيَقُولُ (Yaqoolu) — 2 beats OO'},
+    {ar:'مَدٌّ مُتَّصِل',tr:'Madd Muttasil',mn:'Long vowel + Hamza in SAME word = 4-5 beats',ex:{ar:'جَاءَ',tr:"Jaa'a",en:'He came — Alef then Hamza = 4-5 beats'},tip:'When long vowel + ء in SAME word — extend 4 or 5 beats.',extra:'rule',rt:'RULE: Long vowel + ء in same word = 4-5 beats\n\nجَاءَ = 4 beats on AA\nجِيءَ = 4 beats on EE\nسُوءَ = 4 beats on OO'},
+    {ar:'مَدٌّ لَازِم',tr:'Madd Lazim',mn:'Long vowel + Sukun = 6 beats — MUST',ex:{ar:'الضَّالِّينَ',tr:'Ad-Daaalleen',en:'Those astray — from Al-Fatiha — 6 beats!'},tip:'Lazim = Obligatory. Long vowel + Sukun = MUST elongate 6 beats.',extra:'rule',rt:'RULE: Long vowel + Sukun = 6 beats (mandatory)\n\nالضَّالِّين = 6 beats on the AA\n\nMnemonic: Lazim = "I MUST do it"\nFound at start of surahs: الم الر كهيعص'},
+  ]},
+  {key:'tj3',ico:'🎵',name:'Key Rules',colorIdx:2,label:'🎵 Key Tajweed',labelBg:'rgba(167,139,250,0.15)',labelColor:'#a78bfa',borderColor:'#a78bfa',cards:[
+    {ar:'غُنَّة',tr:'Ghunna',mn:'Nasal hum — 2 beats through the nose',ex:{ar:'إِنَّ اللَّهَ',tr:'Inna-llah',en:'Indeed Allah — doubled Noon has Ghunna'},tip:'Put finger on nose — you should feel vibration. Practice: "nng".',extra:'rule',rt:'GHUNNA occurs with:\n1. Noon with Shadda (نّ) — 2 beats nasal\n2. Meem with Shadda (مّ) — 2 beats nasal\n3. Idgham with Ghunna cases\n4. Ikhfa cases'},
+    {ar:'قَلْقَلَة',tr:'Qalqala',mn:'Echo/Bounce — letters echo with Sukun',ex:{ar:'قُلْ أَعُوذُ',tr:"Qul a'oodhu",en:'Say: I seek refuge — Lam bounces'},tip:'Qalqala = bounce. 5 letters: ق ط ب ج د (Qatar Bjad).',extra:'rule',rt:'QALQALA Letters: ق ط ب ج د\nMemory: قُطُب جَد\n\nLight: in middle of word\nHeavy: at end of word (Waqf)\n\nأَحَد — at Waqf: Dal bounces heavily'},
+    {ar:'وَقْف',tr:'Waqf',mn:'Stopping/Pausing at end of ayah',ex:{ar:'الرَّحِيمِ ۝',tr:'Ar-Raheem',en:'The Most Merciful — stop here'},tip:'At Waqf: drop final vowel. Sometimes add Qalqala.',extra:'rule',rt:'WAQF SIGNS:\n۝ = End of ayah\nم = Must stop\nلا = Do not stop\nج = Allowed to stop\n\nAt Waqf: final letter loses its vowel\nرَحِيم → رَحِيمْ'},
+  ]},
+],
+words:[
+  {key:'wrd1',ico:'الله',name:"Names of Allah",colorIdx:7,label:'🌟 Names of Allah',labelBg:'rgba(253,230,138,0.15)',labelColor:'#fde68a',borderColor:'#fde68a',cards:[
+    {ar:'اللَّهُ',tr:'Allah',mn:'The One God — used ~2699 times',ex:{ar:'اللَّهُ لَا إِلَهَ إِلَّا هُوَ',tr:'Allahu la ilaha illa huw',en:'Allah — there is no god but Him (Ayat al-Kursi)'},tip:'الله is the most mentioned word in the Quran (~2699 times).'},
+    {ar:'الرَّحْمَن',tr:'Ar-Rahman',mn:'The Most Merciful — for all creation',ex:{ar:'الرَّحْمَنُ عَلَى الْعَرْشِ اسْتَوَى',tr:"Ar-Rahmanu 'alal-'arshi istawa",en:'The Most Merciful rose over the Throne (20:5)'},tip:'Rahman = vast mercy for EVERYONE — believer and non-believer.'},
+    {ar:'الرَّحِيم',tr:'Ar-Raheem',mn:'Especially Merciful — for believers',ex:{ar:'وَكَانَ بِالْمُؤْمِنِينَ رَحِيمًا',tr:"Wa kana bil-mu'mineena Raheema",en:'He is ever Merciful to the believers (33:43)'},tip:'Raheem = special mercy for believers on the Day of Judgment.'},
+    {ar:'رَبّ',tr:'Rabb',mn:'Lord / Sustainer — ~975 times',ex:{ar:'رَبِّ الْعَالَمِينَ',tr:"Rabbil-'alamin",en:'Lord of all the worlds (Al-Fatiha 1:2)'},tip:'Rabb = One who created, sustains, nurtures, and is in charge of you.'},
+    {ar:'الْغَفُور',tr:'Al-Ghafoor',mn:'The All-Forgiving — covers sins',ex:{ar:'وَاللَّهُ غَفُورٌ رَّحِيمٌ',tr:'Wallahu Ghafoorun Raheem',en:'Allah is All-Forgiving, Most Merciful — most repeated pair'},tip:'Allah forgives AND covers your sins — they will not be exposed.'},
+    {ar:'الْقَدِير',tr:'Al-Qadeer',mn:'The All-Powerful — power over all',ex:{ar:'إِنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',tr:"Innallaha 'ala kulli shay'in Qadeer",en:'Allah has power over all things — repeated ~36 times'},tip:'Allah says: كُن فَيَكُون "Be — and it is!" The ultimate power.'},
+  ]},
+  {key:'wrd2',ico:'📖',name:'Top Quran Words',colorIdx:8,label:'📖 Most Used Words',labelBg:'rgba(45,212,191,0.15)',labelColor:'#2dd4bf',borderColor:'#2dd4bf',cards:[
+    {ar:'وَ',tr:'Wa',mn:'"And" — most common word (~45,523 times!)',ex:{ar:'وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ',tr:"Wallahu bikulli shay'in 'Aleem",en:'And Allah knows all things'},tip:'و is written attached to the next word. The Quran flows through و.'},
+    {ar:'مِن',tr:'Min',mn:'"From / Of / Among" — ~3226 times',ex:{ar:'خَلَقَ الإِنْسَانَ مِنْ عَلَق',tr:"Khalaqal-insana min 'alaq",en:'Created man from a clinging clot (Al-Alaq 96:2)'},tip:'مِن is one of the most essential Arabic prepositions.'},
+    {ar:'إِنَّ',tr:'Inna',mn:'"Indeed / Verily / Truly" — ~1611 times',ex:{ar:'إِنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',tr:"Innallaha 'ala kulli shay'in Qadeer",en:'Indeed, Allah has power over all things'},tip:'إِنَّ is used to emphasize and confirm a statement.'},
+    {ar:'لَا',tr:'La',mn:'"No / Not / There is no" — ~1403 times',ex:{ar:'لَا إِلَهَ إِلَّا اللَّهُ',tr:'La ilaha illa-llah',en:'There is no god but Allah — the Shahadah'},tip:'The most powerful two letters in Islam.'},
+    {ar:'قَالَ',tr:'Qala',mn:'"He said" — most common verb (~1722 times)',ex:{ar:'قُلْ هُوَ اللَّهُ أَحَدٌ',tr:'Qul Huwallahu Ahad',en:'Say: He is Allah the One — Surah Ikhlas'},tip:'قَالَ and قُلْ appear constantly — the Quran is full of dialogue.'},
+    {ar:'آمَنَ',tr:'Amana',mn:'"He believed" — root of Iman (faith)',ex:{ar:'الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ',tr:"Alladheena amanu wa 'amilu as-salihaat",en:'Those who believed and did righteous deeds'},tip:'From أَمَانَة (trust). Faith = trusting Allah completely.'},
+  ]},
+  {key:'wrd3',ico:'🕌',name:'Al-Fatiha Words',colorIdx:0,label:'🕌 Al-Fatiha Word by Word',labelBg:'rgba(245,200,66,0.15)',labelColor:'#f5c842',borderColor:'#f5c842',cards:[
+    {ar:'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ',tr:'Bismillahi Ar-Rahmani Ar-Raheem',mn:'In the name of Allah, the Most Gracious, the Most Merciful (v.1)',ex:{ar:'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ',tr:'Bismillahi Ar-Rahmani Ar-Raheem',en:'Said before every surah and every important action'},tip:'The Basmala. Memorize this perfectly first.'},
+    {ar:'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',tr:"Alhamdu lillahi Rabbil-'alamin",mn:'All praise is for Allah, Lord of all the worlds (v.2)',ex:{ar:'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',tr:"Alhamdu lillahi rabbil-'alamin",en:'Every form of praise belongs only to Allah'},tip:'الحمد = ALL praise (the ال makes it comprehensive).'},
+    {ar:'مَالِكِ يَوْمِ الدِّينِ',tr:'Maliki Yawmid-Deen',mn:'Master of the Day of Judgment (v.4)',ex:{ar:'مَالِكِ يَوْمِ الدِّينِ',tr:'Maliki Yawmid-Deen',en:'Allah owns and rules the Day of Recompense completely'},tip:'مَالِك = Owner/King. يَوْم = Day. الدِّين = Judgment/Recompense.'},
+    {ar:'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',tr:"Iyyaka na'budu wa iyyaka nasta'een",mn:'You alone we worship, You alone we ask for help (v.5)',ex:{ar:'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',tr:"Iyyaka na'budu wa iyyaka nasta'een",en:'The heart of Al-Fatiha — pure Tawheed'},tip:'إِيَّاكَ (YOU alone) comes first — this is emphasis. The covenant between us and Allah.'},
+    {ar:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',tr:'Ihdinassiratal-mustaqeem',mn:'Guide us to the straight path (v.6)',ex:{ar:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',tr:'Ihdinassiratal-mustaqeem',en:'The most important du\'a — we say this 17 times daily!'},tip:'We repeat this 17 times every day in our 5 prayers. Make it with your heart!'},
+    {ar:'غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',tr:"Ghayril-maghdoobi 'alayhim wa lad-Daaalleen",mn:'Not those who earned anger nor those who went astray (v.7)',ex:{ar:'غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',tr:"Ghayril-maghdoobi 'alayhim wa lad-Daaalleen",en:'Protection from wrong paths — say Aameen after!'},tip:'الضَّالِّين has 6-beat Madd Lazim! After Fatiha say: آمِين (2 beats).'},
+  ]},
+],
+surahs:[
+  {key:'sur1',ico:'قُلْ',name:'Al-Ikhlas 112',colorIdx:0,label:'🕌 Surah Al-Ikhlas',labelBg:'rgba(245,200,66,0.15)',labelColor:'#f5c842',borderColor:'#f5c842',cards:[
+    {ar:'قُلْ هُوَ اللَّهُ أَحَدٌ',tr:'Qul Huwallahu Ahad',mn:'Say: He is Allah, the One (112:1)',ex:{ar:'قُلْ هُوَ اللَّهُ أَحَدٌ',tr:'Qul Huwallahu Ahad',en:'Reciting this surah = reward of 1/3 of the Quran!'},tip:'قُلْ = Say! هُوَ = He. اللَّهُ = Allah. أَحَدٌ = Uniquely One. Qalqala on Lam!'},
+    {ar:'اللَّهُ الصَّمَدُ',tr:'Allahu As-Samad',mn:'Allah, the Eternal Refuge (112:2)',ex:{ar:'اللَّهُ الصَّمَدُ',tr:'Allahu As-Samad',en:'The one everyone depends on who depends on none'},tip:'الصَّمَد = the eternal solid one. Everyone needs Allah; Allah needs none.'},
+    {ar:'لَمْ يَلِدْ وَلَمْ يُولَدْ',tr:'Lam yalid wa lam yoolad',mn:'He neither begets nor was begotten (112:3)',ex:{ar:'لَمْ يَلِدْ وَلَمْ يُولَدْ',tr:'Lam yalid wa lam yoolad',en:'Allah has no children and no parents'},tip:'لَمْ + verb = negation. Dal at end has Qalqala at Waqf!'},
+    {ar:'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ',tr:'Wa lam yakun lahu kufuwan ahad',mn:'And there is none comparable to Him (112:4)',ex:{ar:'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ',tr:'Wa lam yakun lahu kufuwan ahad',en:'Nothing is equal to Allah'},tip:'كُفُوًا = equivalent. أَحَدٌ = anyone. 4 verses = 1/3 of Quran reward!'},
+  ]},
+  {key:'sur2',ico:'قُلْ',name:'Al-Falaq 113',colorIdx:1,label:'🌅 Surah Al-Falaq',labelBg:'rgba(52,211,153,0.15)',labelColor:'#34d399',borderColor:'#34d399',cards:[
+    {ar:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ',tr:"Qul a'oodhu bi-Rabbil-Falaq",mn:'Say: I seek refuge with Lord of the daybreak (113:1)',ex:{ar:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ',tr:"Qul a'oodhu bi-Rabbil-Falaq",en:'Recite 3x morning and evening for full protection'},tip:'أَعُوذُ = I seek refuge. الفَلَق = the daybreak/splitting.'},
+    {ar:'مِنْ شَرِّ مَا خَلَقَ',tr:'Min sharri ma khalaq',mn:'From the evil of what He created (113:2)',ex:{ar:'مِنْ شَرِّ مَا خَلَقَ',tr:'Min sharri ma khalaq',en:'Protection from all evil in creation'},tip:'مِنْ + شَرِّ: Noon Sakinah before ش = IKHFA rule!'},
+    {ar:'وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ',tr:'Wa min sharri ghasiqin idha waqab',mn:'From the evil of darkness when it settles (113:3)',ex:{ar:'وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ',tr:'Wa min sharri ghasiqin idha waqab',en:'Night brings different dangers — this surah protects'},tip:'غَاسِق = darkness/night. وَقَب = to enter and spread.'},
+    {ar:'وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ',tr:'Wa min sharri hasidin idha hasad',mn:'From the evil of an envier when he envies (113:5)',ex:{ar:'وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ',tr:'Wa min sharri hasidin idha hasad',en:'Protection against jealousy and the evil eye'},tip:'حَاسِد = one who envies. Envy is real — seek Allah\'s protection daily.'},
+  ]},
+  {key:'sur3',ico:'قُلْ',name:'An-Nas 114',colorIdx:2,label:'👥 Surah An-Nas',labelBg:'rgba(167,139,250,0.15)',labelColor:'#a78bfa',borderColor:'#a78bfa',cards:[
+    {ar:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ',tr:"Qul a'oodhu bi-Rabbin-Naas",mn:'Say: I seek refuge with the Lord of mankind (114:1)',ex:{ar:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ',tr:"Qul a'oodhu bi-Rabbin-Naas",en:'The last surah — 3 names of Allah in 3 verses'},tip:'Allah described 3 ways: Rabb (Lord), Malik (King), Ilah (God).'},
+    {ar:'مَلِكِ النَّاسِ',tr:'Malikin-Naas',mn:'King of mankind (114:2)',ex:{ar:'مَلِكِ النَّاسِ',tr:'Malikin-Naas',en:'Allah is the true and absolute King of all people'},tip:'مَلِك vs مَلَك: King vs Angel — one vowel changes everything!'},
+    {ar:'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ',tr:'Min sharril-waswasil-khannaas',mn:'From the evil of the retreating whisperer (114:4)',ex:{ar:'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ',tr:'Min sharril-waswasil-khannaas',en:'Shaytan whispers then runs when you remember Allah'},tip:'Remedy: say أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ'},
+    {ar:'مِنَ الْجِنَّةِ وَالنَّاسِ',tr:'Minal-jinnati wan-Naas',mn:'From jinn and mankind (114:6)',ex:{ar:'مِنَ الْجِنَّةِ وَالنَّاسِ',tr:'Minal-jinnati wan-Naas',en:'The last verse of the final surah — the Quran ends here'},tip:'Both jinn AND humans can whisper evil. This closes the Quran beautifully.'},
+  ]},
+],
+};
+
+const dailyAyahs=[
+  {ar:'الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ طُوبَى لَهُمْ',tr:"Alladheena amanu wa 'amilu as-salihaat — tooba lahum",en:'Those who believe and do righteous deeds — blessing is for them.',src:'Surah Ar-Ra\'d 13:29'},
+  {ar:'وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ',tr:'Wa ma tawfeeqi illa billah',en:'My success is only through Allah.',src:'Surah Hud 11:88'},
+  {ar:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا',tr:"Fa-inna ma'al-'usri yusra",en:'Indeed, with hardship comes ease.',src:'Surah Al-Inshirah 94:5'},
+  {ar:'وَاللَّهُ يُحِبُّ الصَّابِرِينَ',tr:'Wallahu yuhibbus-sabireen',en:'And Allah loves those who are patient.',src:'Surah Al-Imran 3:146'},
+  {ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً',tr:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan",en:'Our Lord, give us good in this world and good in the Hereafter.',src:'Surah Al-Baqarah 2:201'},
+  {ar:'قُلْ هُوَ اللَّهُ أَحَدٌ',tr:'Qul Huwallahu Ahad',en:'Say: He is Allah, the One.',src:'Surah Al-Ikhlas 112:1'},
+  {ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',tr:"Hasbunallahu wa ni'mal-wakeel",en:'Allah is sufficient for us and He is the best Disposer of affairs.',src:'Surah Al-Imran 3:173'},
+];
+
+// Islam topics data
+const islamTopics=[
+  {ico:'🕋',name:'Five Pillars',sub:'Arkan Al-Islam',color:'#f5c842',items:[
+    {ttl:'1. Shahada — Declaration of Faith',ar:'لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ',tr:'La ilaha illa-llah, Muhammadun rasulullah',en:'There is no god but Allah, and Muhammad is the Messenger of Allah.',note:'This is the foundation of Islam. Saying this with sincere belief and understanding makes you a Muslim. It has two parts: negating all false gods, and affirming Allah alone.'},
+    {ttl:'2. Salah — Prayer (5 times daily)',ar:'أَقِمِ الصَّلَاةَ',tr:"Aqimis-salah",en:'Establish the prayer.',note:'Muslims pray 5 times daily: Fajr (dawn), Dhuhr (noon), Asr (afternoon), Maghrib (sunset), Isha (night). Prayer is direct communication with Allah — the most important act of worship.'},
+    {ttl:'3. Zakat — Purification Tax',ar:'وَآتُوا الزَّكَاةَ',tr:"Wa atuz-zakah",en:'And give the Zakat.',note:'2.5% of savings given to those in need. Purifies wealth and helps the community. Only obligatory if savings exceed the Nisab (minimum threshold) for one lunar year.'},
+    {ttl:'4. Sawm — Fasting in Ramadan',ar:'كُتِبَ عَلَيْكُمُ الصِّيَامُ',tr:"Kutiba 'alaykumus-siyam",en:'Fasting has been prescribed for you.',note:'Muslims fast from dawn to sunset in the month of Ramadan — no food, drink, or bad behavior. It builds self-control, gratitude, and closeness to Allah.'},
+    {ttl:'5. Hajj — Pilgrimage to Mecca',ar:'وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ',tr:"Wa lillahi 'alan-nasi hijjul-bayt",en:'Pilgrimage to the House is a duty upon the people, for Allah.',note:'Once in a lifetime for those who are physically and financially able. Muslims from all over the world gather in Mecca — the largest annual gathering of people on Earth.'},
+  ]},
+  {ico:'🌟',name:'Six Pillars of Iman',sub:'Arkan Al-Iman',color:'#34d399',items:[
+    {ttl:'1. Belief in Allah',ar:'آمَنَ بِاللَّهِ',tr:'Amana billah',en:'Belief in Allah — that He alone exists and deserves worship.',note:'Allah is One, Eternal, Creator of everything. He has no partners, children, or parents. He is All-Knowing, All-Powerful, and Most Merciful. Everything in existence was created by Him and returns to Him.'},
+    {ttl:'2. Belief in Angels',ar:'وَالْمَلَائِكَةِ',tr:'Wal-mala\'ikah',en:'And the Angels.',note:'Angels are created from light. They worship Allah and never disobey Him. Famous angels: Jibreel (delivered the Quran), Mikael (manages provision), Israfeel (will blow the trumpet on Judgment Day), and the two recording angels with each person.'},
+    {ttl:'3. Belief in Holy Books',ar:'وَكُتُبِهِ',tr:'Wa kutubihi',en:'And His Books.',note:'Allah revealed books to His prophets: Torah (Musa), Psalms (Dawud), Gospel/Injeel (Isa), and the Quran (Muhammad ﷺ). The Quran is the final, preserved, unchanged word of Allah.'},
+    {ttl:'4. Belief in Prophets',ar:'وَرُسُلِهِ',tr:'Wa rusulihi',en:'And His Messengers.',note:'Allah sent 124,000+ prophets. The first was Adam (AS), the last was Muhammad ﷺ. 25 are mentioned by name in the Quran including: Adam, Ibrahim, Musa, Isa, and Muhammad ﷺ.'},
+    {ttl:'5. Belief in Day of Judgment',ar:'وَالْيَوْمِ الْآخِرِ',tr:"Wal-yawmil-akhir",en:'And the Last Day.',note:'Everyone will be resurrected and held accountable for their deeds. The scales will weigh every action. Those with good deeds enter Jannah (Paradise); those with bad deeds may enter Jahannam (Hellfire). Allah\'s mercy is vast.'},
+    {ttl:'6. Belief in Divine Decree (Qadar)',ar:'وَبِالْقَدَرِ',tr:'Wa bil-qadar',en:'And divine decree — both good and bad.',note:'Everything that happens is known to Allah and part of His plan. This does not mean we have no free will — we make choices, but Allah knows all outcomes. Believing in Qadar brings peace during hardship.'},
+  ]},
+  {ico:'🤲',name:'Daily Du\'as',sub:'Essential Supplications',color:'#60c5fa',items:[
+    {ttl:'Waking Up',ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا',tr:"Alhamdu lillahil-ladhi ahyana",en:'Praise be to Allah who gave us life.',note:'Said immediately upon waking. Reminds us that each morning is a gift from Allah — many did not wake up.'},
+    {ttl:'Before Eating',ar:'بِسْمِ اللَّهِ',tr:'Bismillah',en:'In the name of Allah.',note:'Shaytan cannot share your food when you say Bismillah. If you forget, say: بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ (Bismillahi awwalahu wa akhirah).'},
+    {ttl:'After Eating',ar:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا',tr:"Alhamdu lillahil-ladhi at'amana",en:'Praise be to Allah who fed us.',note:'Gratitude to Allah for the blessing of food. Never take food for granted — millions go hungry.'},
+    {ttl:'Entering the Masjid',ar:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',tr:"Allahumma-ftah li abwaba rahmatik",en:'O Allah, open for me the doors of Your mercy.',note:'Said upon entering the mosque. The mosque is Allah\'s house — enter with reverence and this beautiful du\'a.'},
+    {ttl:'Before Sleeping',ar:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',tr:"Bismika Allahumma amootu wa ahya",en:'In Your name O Allah, I die and I live.',note:'Sleep is called "the small death" in Islam. We surrender ourselves to Allah each night trusting He will wake us if He wills.'},
+    {ttl:'When in Difficulty',ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',tr:"Hasbunallahu wa ni'mal-wakeel",en:'Allah is sufficient for us and the best Disposer.',note:'Ibrahim (AS) said this when thrown in fire — Allah made the fire cool. Muhammad ﷺ said this at the Battle of Uhud. Say this when overwhelmed.'},
+    {ttl:'For Guidance',ar:'اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي',tr:'Allahumma-hdini wa saddidni',en:'O Allah, guide me and grant me steadfastness.',note:'Ask Allah for guidance daily. The Prophet ﷺ taught us this du\'a for consistent guidance in all affairs.'},
+  ]},
+  {ico:'✨',name:'99 Names of Allah',sub:'Al-Asma Al-Husna',color:'#a78bfa',items:[
+    {ttl:'الرَّحْمَن — Ar-Rahman',ar:'الرَّحْمَن',tr:'Ar-Rahman',en:'The Most Gracious — infinite mercy for all creation',note:'The first of the Beautiful Names. Allah\'s mercy encompasses everything. Even the mercy mothers have for their children is a tiny drop from Allah\'s Rahman.'},
+    {ttl:'الرَّحِيم — Ar-Raheem',ar:'الرَّحِيم',tr:'Ar-Raheem',en:'The Most Merciful — special mercy for believers',note:'This special mercy is reserved for believers on the Day of Judgment. Both names open every surah — mercy is the foundation of our relationship with Allah.'},
+    {ttl:'الْمَلِك — Al-Malik',ar:'الْمَلِك',tr:'Al-Malik',en:'The King — absolute sovereign',note:'Allah is the only true King. All kings and rulers in this world are temporary. On the Day of Judgment: لِمَنِ الْمُلْكُ الْيَوْمَ؟ (Whose is the kingdom today?) — لِلَّهِ الْوَاحِدِ الْقَهَّارِ (For Allah, the One, the Subduer).'},
+    {ttl:'السَّلَام — As-Salam',ar:'السَّلَام',tr:'As-Salam',en:'The Source of Peace — perfect peace',note:'Allah Himself is peace. When we give Salam (السلام عليكم), we are invoking Allah\'s name and spreading His peace. Peace in the heart comes from connecting with As-Salam.'},
+    {ttl:'الْخَالِق — Al-Khaliq',ar:'الْخَالِق',tr:'Al-Khaliq',en:'The Creator — creates from nothing',note:'Allah creates without need, without tools, without effort. "Be — and it is" (كُن فَيَكُون). Every atom in existence was created by Al-Khaliq.'},
+    {ttl:'الْعَلِيم — Al-Aleem',ar:'الْعَلِيم',tr:"Al-'Aleem",en:'The All-Knowing — knows everything',note:'Allah knows every thought, secret, and future event. Nothing is hidden from Him. This should inspire honesty and mindfulness — we are always in His awareness.'},
+    {ttl:'الْحَكِيم — Al-Hakeem',ar:'الْحَكِيم',tr:'Al-Hakeem',en:'The All-Wise — perfect wisdom',note:'Every decree of Allah has wisdom behind it, even if we cannot see it. When we face hardship, trusting Al-Hakeem brings peace — He knows best.'},
+    {ttl:'الْوَدُود — Al-Wadood',ar:'الْوَدُود',tr:'Al-Wadood',en:'The Most Loving — pure love',note:'Allah loves His servants with a love beyond anything we can imagine. He loves those who repent, those who purify themselves, those who are patient. His love motivates our worship.'},
+  ]},
+  {ico:'📖',name:'Prophets of Islam',sub:'The Messengers',color:'#fb923c',items:[
+    {ttl:'Adam (AS) — First Human & Prophet',ar:'آدَم',tr:'Adam',en:'The first man, created from clay, father of all humanity.',note:'Allah created Adam (AS) with His own hands and breathed His spirit into him. He was taught the names of all things. He and Hawwa (Eve) lived in Paradise until the test. His story teaches us about forgiveness — he repented and Allah forgave him completely.'},
+    {ttl:'Ibrahim (AS) — Friend of Allah',ar:'إِبْرَاهِيم',tr:'Ibrahim',en:'Khalilullah — the intimate friend of Allah. Father of prophets.',note:'Ibrahim (AS) broke the idols his people worshipped, was thrown into a fire (which Allah made cool), and was tested with sacrificing his son Ismail. He built the Kaaba with his son. The Hajj rituals trace back to him.'},
+    {ttl:'Musa (AS) — Given the Torah',ar:'مُوسَى',tr:'Musa',en:'The one Allah spoke to directly. Led Bani Israel out of Egypt.',note:'Musa (AS) is mentioned more than any other prophet in the Quran. He received the Torah. He split the sea. He spoke to Allah directly on Mount Sinai. His story teaches courage, trust in Allah, and perseverance.'},
+    {ttl:'Isa (AS) — The Messiah',ar:'عِيسَى',tr:"Isa ('Alayhis-Salam)",en:'Born miraculously to Maryam (Mary). Given the Injeel (Gospel).',note:'Isa (AS) was born without a father — a miracle from Allah. He healed the sick, gave life to birds from clay, and spoke from the cradle. Muslims love and respect him. He was not crucified — Allah raised him to the heavens. He will return before the Day of Judgment.'},
+    {ttl:'Muhammad ﷺ — Seal of All Prophets',ar:'مُحَمَّدٌ رَسُولُ اللَّهِ',tr:'Muhammadun Rasulullah',en:'The final messenger. Sent as mercy to all of mankind.',note:'The Prophet Muhammad ﷺ was the most perfect human being. He received the Quran over 23 years. He was known even before Islam as "Al-Amin" (the Trustworthy). His manners were such that Allah described him: "And indeed you are of great moral character" (68:4). He is our example in everything.'},
+  ]},
+  {ico:'🌙',name:'Ramadan & Eid',sub:'Special Times',color:'#f87171',items:[
+    {ttl:'Ramadan — The Month of Quran',ar:'شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ',tr:'Shahru Ramadana-lladhi unzila fihil-Quran',en:'The month of Ramadan in which the Quran was revealed.',note:'Ramadan is the 9th month of the Islamic calendar. Fasting is obligatory for every adult Muslim. The Quran was first revealed on Laylat al-Qadr (Night of Power) in Ramadan — worth 1000 months of worship!'},
+    {ttl:'Laylat al-Qadr — Night of Power',ar:'لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ',tr:"Laylatul-Qadri khayrun min alfi shahr",en:'The Night of Decree is better than a thousand months.',note:'Falls in the last 10 nights of Ramadan — most likely the 27th night. Worship on this one night is worth more than 83 years of worship. Ask for forgiveness and make du\'a — especially: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي'},
+    {ttl:'Eid Al-Fitr — After Ramadan',ar:'عِيدُ الْفِطْرِ',tr:"Eid Al-Fitr",en:'Celebration of breaking the fast — gratitude to Allah.',note:'After 30 days of fasting, Muslims celebrate with Eid prayer, new clothes, gifts, and gatherings. It is obligatory to give Zakat al-Fitr (food charity) before the Eid prayer so the poor can also celebrate.'},
+    {ttl:'Eid Al-Adha — Festival of Sacrifice',ar:'عِيدُ الْأَضْحَى',tr:"Eid Al-Adha",en:'Commemoration of Ibrahim\'s willingness to sacrifice his son.',note:'On the 10th of Dhul Hijjah — the greatest day of the year in Islam. Animals are slaughtered and the meat is shared with family, neighbors, and the poor. Pilgrims in Hajj perform their most important rituals on this day.'},
+  ]},
+];
+
+// ═══════════════ STATE ═══════════════
+let currentPlayer=1, currentLevel='letters', currentCatIdx=0, currentCardIdx=0;
+let repCount=1, isSpeaking=false;
+let quizPlayer=1, quizScore={1:0,2:0,3:0,4:0}, quizStreak={1:0,2:0,3:0,4:0}, quizBest={1:0,2:0,3:0,4:0};
+let quizType='meaning', quizAnswered=false;
+
+// Per-player learned state
+let learnedAll={1:{},2:{},3:{},4:{}};
+let streaks={1:parseInt(localStorage.getItem('qs1')||'0'),2:parseInt(localStorage.getItem('qs2')||'0'),3:parseInt(localStorage.getItem('qs3')||'0'),4:parseInt(localStorage.getItem('qs4')||'0')};
+let lastDates={1:localStorage.getItem('qd1')||'',2:localStorage.getItem('qd2')||'',3:localStorage.getItem('qd3')||'',4:localStorage.getItem('qd4')||''};
+try{learnedAll[1]=JSON.parse(localStorage.getItem('ql1')||'{}')}catch(e){}
+try{learnedAll[2]=JSON.parse(localStorage.getItem('ql2')||'{}')}catch(e){}
+try{learnedAll[3]=JSON.parse(localStorage.getItem('ql3')||'{}')}catch(e){}
+try{learnedAll[4]=JSON.parse(localStorage.getItem('ql4')||'{}')}catch(e){}
+
+const today=new Date().toDateString();
+[1,2,3,4].forEach(p=>{if(lastDates[p]!==today){streaks[p]=lastDates[p]?streaks[p]+1:1;localStorage.setItem('qs'+p,streaks[p]);localStorage.setItem('qd'+p,today);}});
+
+const playerNames={1:'Jumana 🌸',2:'Haniya 🌺',3:'Foziya 💐',4:'Hassan 👨'};
+
+function getLearned(){return learnedAll[currentPlayer];}
+function saveLearned(){localStorage.setItem('ql'+currentPlayer,JSON.stringify(learnedAll[currentPlayer]));}
+function getCats(){return allCats[currentLevel];}
+function getCat(){return getCats()[currentCatIdx];}
+function getCard(){return getCat().cards[currentCardIdx];}
+
+// ─── PLAYER ───────────────────────────────────────────
+function setPlayer(p){
+  currentPlayer=p;
+  [1,2,3,4].forEach(i=>{document.getElementById('pb'+i).classList.toggle('active',i===p);});
+  renderStreakDisplay();
+  renderCard();
+  renderProgress();
+  renderAllProgress();
+}
+
+function renderStreakDisplay(){
+  const el=document.getElementById('streakDisplay');
+  const learned=Object.values(getLearned()).filter(Boolean).length;
+  el.innerHTML=`<div class="streak-pill">🔥 ${streaks[currentPlayer]} day streak</div><div class="streak-pill">✅ ${learned} cards learned</div>`;
+}
+
+// ─── TABS ─────────────────────────────────────────────
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  document.getElementById('dailyAyahWrap').style.display=id==='learn'?'block':'none';
+  if(id==='quiz') renderQuiz();
+  if(id==='progress') renderAllProgress();
+}
+
+// ─── LEARN SECTION ────────────────────────────────────
+function buildLevelTabs(){
+  const el=document.getElementById('levelTabsEl');el.innerHTML='';
+  levels.forEach(l=>{
+    const b=document.createElement('button');
+    b.style.cssText='flex:1;padding:8px 6px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-family:"DM Sans",sans-serif;font-size:10px;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap;text-align:center;min-width:60px;';
+    b.textContent=l.label;
+    if(l.id===currentLevel){b.style.background='var(--gold)';b.style.color='#06080f';}
+    b.onclick=()=>{currentLevel=l.id;currentCatIdx=0;currentCardIdx=0;buildLevelTabs();buildCats();renderCard('sir');renderDots();};
+    el.appendChild(b);
+  });
+}
+
+function buildCats(){
+  const el=document.getElementById('catInner');el.innerHTML='';
+  getCats().forEach((cat,i)=>{
+    const b=document.createElement('button');
+    b.className='cat-btn'+(i===currentCatIdx?' active':'');
+    b.innerHTML=`<span class="cico">${cat.ico}</span><span class="cname">${cat.name}</span><span class="ccnt">${cat.cards.length} cards</span>`;
+    b.onclick=()=>{currentCatIdx=i;currentCardIdx=0;buildCats();renderCard('sir');renderDots();};
+    el.appendChild(b);
+  });
+}
+
+function renderCard(anim){
+  const card=document.getElementById('mainCard');
+  const cat=getCat();const c=getCard();
+  const key=currentLevel+'_'+cat.key+'_'+currentCardIdx;
+  const isLearned=getLearned()[key];
+  card.className=`card c${cat.colorIdx}`;
+  const ae=c.ar.replace(/'/g,"&apos;").replace(/"/g,"&quot;");
+  const ee=(c.ex?.ar||'').replace(/'/g,"&apos;").replace(/"/g,"&quot;");
+  let html=`<div class="card-top"><div class="card-lbl" style="background:${cat.labelBg};color:${cat.labelColor}">${cat.label}</div><span class="card-num">${currentCardIdx+1}/${cat.cards.length}</span></div>
+  <div class="ar-hero"><button class="spk sl" onclick="iSpk('${ae}',0.42,this)">🐢</button><button class="spk" onclick="iSpk('${ae}',0.88,this)">🔊</button><div class="ar-big">${c.ar}</div></div>
+  <div class="translit">${c.tr}</div><div class="meaning">${c.mn}</div>`;
+  if(c.extra==='forms'&&c.fd){
+    html+=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;">
+      ${['iso','beg','mid','end'].map((k,i)=>['Isolated','Beginning','Middle','End'].map((nm,j)=>j===i?`<div style="flex:1;min-width:55px;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:7px;text-align:center;"><div style="font-family:'Scheherazade New',serif;font-size:22px">${c.fd[k]}</div><div style="font-size:9px;color:var(--muted);margin-top:2px">${nm}</div></div>`:'')).join('')}
+    </div><div style="font-size:11px;color:var(--muted);margin-bottom:9px;line-height:1.5">${c.fd.note}</div>`;
+    // Fix: render forms correctly
+    html=`<div class="card-top"><div class="card-lbl" style="background:${cat.labelBg};color:${cat.labelColor}">${cat.label}</div><span class="card-num">${currentCardIdx+1}/${cat.cards.length}</span></div>
+    <div class="ar-hero"><button class="spk sl" onclick="iSpk('${ae}',0.42,this)">🐢</button><button class="spk" onclick="iSpk('${ae}',0.88,this)">🔊</button><div class="ar-big">${c.ar}</div></div>
+    <div class="translit">${c.tr}</div><div class="meaning">${c.mn}</div>
+    <div style="margin-bottom:8px;"><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--gold);font-weight:700;margin-bottom:7px;">📝 Letter Forms</div>
+    <div style="display:flex;gap:6px;">
+      ${[['iso','Isolated'],['beg','Beginning'],['mid','Middle'],['end','End']].map(([k,nm])=>`<div style="flex:1;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:7px;text-align:center;"><div style="font-family:'Scheherazade New',serif;font-size:22px;color:var(--text)">${c.fd[k]}</div><div style="font-size:9px;color:var(--muted);margin-top:2px">${nm}</div></div>`).join('')}
+    </div><div style="font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5">${c.fd.note}</div></div>`;
+  }
+  if(c.extra==='vowel'&&c.vi){
+    html+=`<div class="vow-box"><div class="vow-ttl">🔊 Tap to hear examples</div><div class="vow-grid">${c.vi.map(v=>{const ve=v.ar.replace(/'/g,"&apos;");return`<div class="vow-item" onclick="iSpk('${ve}',0.75,this)"><div class="vow-ar">${v.ar}</div><div class="vow-nm">${v.nm}</div><div class="vow-snd">${v.snd}</div></div>`;}).join('')}</div></div>`;
+  }
+  if(c.extra==='rule'&&c.rt){
+    html+=`<div class="rule-box"><div class="rule-ttl">📐 Rule / Notes</div><div class="rule-txt">${c.rt}</div></div>`;
+  }
+  if(c.ex){
+    html+=`<div class="ex-box" style="border-color:${cat.borderColor}"><em>Quran Example</em><div class="ex-ar-row"><button class="spk se" onclick="iSpk('${ee}',0.78,this)">🔊</button><span class="ex-ar">${c.ex.ar}</span></div><span class="ex-tr">${c.ex.tr}</span><span class="ex-en">${c.ex.en}</span></div>`;
+  }
+  html+=`<div class="tip-row"><span>💡</span>${c.tip}</div>`;
+  card.innerHTML=html;
+  const btn=document.getElementById('gotBtn');
+  btn.className='got-btn'+(isLearned?' done':'');
+  btn.textContent=isLearned?'✓ Learned!':'✓ Got it!';
+  if(anim){card.classList.add(anim);setTimeout(()=>card.classList.remove(anim),320);}
+}
+
+function renderDots(){
+  const el=document.getElementById('dots');el.innerHTML='';
+  const total=getCat().cards.length;
+  for(let i=0;i<Math.min(total,8);i++){const d=document.createElement('div');d.className='dot'+(i===currentCardIdx?' active':i<currentCardIdx?' seen':'');el.appendChild(d);}
+}
+
+function navCard(dir){
+  const card=document.getElementById('mainCard');
+  const total=getCat().cards.length;
+  const out=dir>0?'sol':'sor',inn=dir>0?'sir':'sil';
+  card.classList.add(out);
+  setTimeout(()=>{card.classList.remove(out);currentCardIdx=(currentCardIdx+dir+total)%total;renderCard(inn);renderDots();},200);
+}
+
+function markLearned(){
+  const key=currentLevel+'_'+getCat().key+'_'+currentCardIdx;
+  const was=getLearned()[key];
+  getLearned()[key]=!was;
+  saveLearned();
+  renderCard();renderStreakDisplay();renderProgress();
+  if(!was) checkMilestone();
+}
+
+function checkMilestone(){
+  const count=Object.values(getLearned()).filter(Boolean).length;
+  const milestones={5:'🌟',10:'⭐',25:'🏆',50:'👑',100:'🎊'};
+  if(milestones[count]){
+    const pname=playerNames[currentPlayer].split(' ')[0];
+    celebrate(milestones[count],`${count} Cards Learned!`,`Amazing work ${pname}! You are making Allah proud. Keep going! 💪`);
+  }
+}
+
+// ─── QUIZ ─────────────────────────────────────────────
+const quizTypes=[
+  {id:'meaning',label:'🔤 Arabic → Meaning'},
+  {id:'arabic',label:'📖 Meaning → Arabic'},
+  {id:'transliteration',label:'🎵 Arabic → Sound'},
+];
+
+function setQuizPlayer(p){
+  quizPlayer=p;
+  [1,2,3,4].forEach(i=>{document.getElementById('qpb'+i).classList.toggle('sel',i===p);});
+  document.getElementById('qScore').textContent=quizScore[p];
+  document.getElementById('qStreak').textContent=quizStreak[p];
+  document.getElementById('qBest').textContent=quizBest[p];
+  renderQuiz();
+}
+
+function buildQuizTypes(){
+  const row=document.getElementById('quizTypeRow');row.innerHTML='';
+  quizTypes.forEach(qt=>{
+    const b=document.createElement('button');
+    b.style.cssText='padding:7px 12px;border-radius:50px;border:1px solid var(--border);background:'+(quizType===qt.id?'var(--gold)':'var(--surface)')+';color:'+(quizType===qt.id?'#06080f':'var(--muted)')+';font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;';
+    b.textContent=qt.label;
+    b.onclick=()=>{quizType=qt.id;buildQuizTypes();renderQuiz();};
+    row.appendChild(b);
+  });
+}
+
+function getAllCards(){
+  const cards=[];
+  Object.values(allCats).forEach(cats=>cats.forEach(cat=>cat.cards.forEach(c=>cards.push({...c,catLabel:cat.label,borderColor:cat.borderColor}))));
+  return cards;
+}
+
+function renderQuiz(){
+  buildQuizTypes();
+  const allCards=getAllCards();
+  if(allCards.length<4){return;}
+  const idx=Math.floor(Math.random()*allCards.length);
+  const correct=allCards[idx];
+  const wrong=allCards.filter((_,i)=>i!==idx).sort(()=>Math.random()-0.5).slice(0,3);
+  const opts=[correct,...wrong].sort(()=>Math.random()-0.5);
+  const card=document.getElementById('quizCard');
+  quizAnswered=false;
+  document.getElementById('quizNextBtn').style.display='none';
+  const ae=correct.ar.replace(/'/g,'&apos;').replace(/"/g,'&quot;');
+  let questionHTML='',optHTML='';
+  if(quizType==='meaning'){
+    questionHTML=`<div class="quiz-q-label">What does this mean?</div><div class="quiz-ar">${correct.ar}</div><button onclick="iSpk('${ae}',0.88,null)" style="background:transparent;border:1px solid rgba(245,200,66,0.3);color:var(--gold);border-radius:50px;padding:5px 12px;font-size:11px;cursor:pointer;margin-bottom:12px;font-family:'DM Sans',sans-serif;">🔊 Hear it</button>`;
+    optHTML=opts.map(o=>`<button class="qopt" onclick="answerQuiz(this,'${o.ar}'==='${correct.ar}'?'correct':'wrong','${ae}')">${o.mn}</button>`).join('');
+  } else if(quizType==='arabic'){
+    questionHTML=`<div class="quiz-q-label">Which Arabic word means:</div><div style="font-family:'Fraunces',serif;font-size:clamp(18px,4vw,24px);color:var(--gold);font-style:italic;margin-bottom:6px">"${correct.mn}"</div><div style="font-size:12px;color:var(--muted);margin-bottom:12px">${correct.tr}</div>`;
+    optHTML=opts.map(o=>`<button class="qopt" onclick="answerQuiz(this,'${o.ar}'==='${correct.ar}'?'correct':'wrong','${ae}')" style="font-family:'Scheherazade New',serif;font-size:22px;direction:rtl">${o.ar}</button>`).join('');
+  } else {
+    questionHTML=`<div class="quiz-q-label">How do you pronounce this?</div><div class="quiz-ar">${correct.ar}</div><button onclick="iSpk('${ae}',0.88,null)" style="background:transparent;border:1px solid rgba(245,200,66,0.3);color:var(--gold);border-radius:50px;padding:5px 12px;font-size:11px;cursor:pointer;margin-bottom:12px;font-family:'DM Sans',sans-serif;">🔊 Hear it</button>`;
+    optHTML=opts.map(o=>`<button class="qopt" onclick="answerQuiz(this,'${o.ar}'==='${correct.ar}'?'correct':'wrong','${ae}')">${o.tr}</button>`).join('');
+  }
+  card.innerHTML=`${questionHTML}<div class="quiz-opts">${optHTML}</div><div class="quiz-result" id="quizResult"></div>`;
+}
+
+function answerQuiz(btn,result,correctAe){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  btn.classList.add(result);
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  const res=document.getElementById('quizResult');
+  if(result==='correct'){
+    quizScore[quizPlayer]++;quizStreak[quizPlayer]++;
+    if(quizStreak[quizPlayer]>quizBest[quizPlayer])quizBest[quizPlayer]=quizStreak[quizPlayer];
+    res.className='quiz-result correct';
+    const pname=playerNames[quizPlayer].split(' ')[0];
+    const msgs=['🌟 Excellent!','✅ Correct! MashaAllah!','🎉 Perfect! BarakAllah!','⭐ Amazing work!','💪 You are brilliant!'];
+    res.textContent=msgs[Math.floor(Math.random()*msgs.length)]+' '+pname+'!';
+    iSpk(decodeHTMLEntities(correctAe),0.85,null);
+    if(quizStreak[quizPlayer]%5===0) celebrate('🏆',`${quizStreak[quizPlayer]} in a row!`,`${pname} is on fire! ${quizStreak[quizPlayer]} correct answers in a row! 🔥`);
+  } else {
+    quizStreak[quizPlayer]=0;
+    res.className='quiz-result wrong';
+    res.textContent='❌ Not quite — keep learning! La tay\'as (لا تيأس) = never give up!';
+  }
+  document.getElementById('qScore').textContent=quizScore[quizPlayer];
+  document.getElementById('qStreak').textContent=quizStreak[quizPlayer];
+  document.getElementById('qBest').textContent=quizBest[quizPlayer];
+  document.getElementById('quizNextBtn').style.display='block';
+}
+
+function decodeHTMLEntities(str){return str.replace(/&apos;/g,"'").replace(/&quot;/g,'"');}
+
+function nextQuiz(){quizAnswered=false;renderQuiz();}
+
+// ─── ISLAM SECTION ────────────────────────────────────
+function buildIslamCats(){
+  const el=document.getElementById('islamCatsEl');el.innerHTML='';
+  islamTopics.forEach((t,i)=>{
+    const d=document.createElement('div');
+    d.className='icat';
+    d.innerHTML=`<div class="icat-ico">${t.ico}</div><div class="icat-name">${t.name}</div><div class="icat-cnt">${t.sub}</div>`;
+    d.style.borderColor=i===0?t.color:'var(--border)';
+    d.onclick=()=>showIslamTopic(i);
+    el.appendChild(d);
+  });
+}
+
+function showIslamTopic(idx){
+  const t=islamTopics[idx];
+  document.getElementById('islamCatView').style.display='none';
+  document.getElementById('islamDetailView').style.display='block';
+  const el=document.getElementById('islamDetailContent');
+  let html=`<div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:${t.color};margin-bottom:4px">${t.ico} ${t.name}</div>
+  <div style="font-size:11px;color:var(--muted);margin-bottom:14px">${t.sub}</div>`;
+  t.items.forEach((item,i)=>{
+    const ae=item.ar.replace(/'/g,"&apos;").replace(/"/g,"&quot;");
+    html+=`<div class="icard active" style="margin-bottom:10px;border-color:rgba(${hexToRgb(t.color)},0.2)">
+      <div style="font-size:13px;font-weight:700;color:${t.color};margin-bottom:8px">${item.ttl}</div>
+      <div style="font-family:'Scheherazade New',serif;font-size:clamp(18px,4vw,24px);direction:rtl;text-align:right;margin-bottom:5px;display:flex;align-items:center;justify-content:flex-end;gap:7px;">
+        <button class="spk" onclick="iSpk('${ae}',0.85,this)" style="border-color:rgba(${hexToRgb(t.color)},0.4);color:${t.color};background:rgba(${hexToRgb(t.color)},0.07)">🔊</button>
+        ${item.ar}
+      </div>
+      <div style="font-family:'Fraunces',serif;font-size:13px;color:${t.color};font-style:italic;margin-bottom:4px">${item.tr}</div>
+      <div style="font-size:12.5px;color:var(--text);margin-bottom:7px;line-height:1.6">${item.en}</div>
+      <div style="font-size:11.5px;color:var(--muted);background:rgba(255,255,255,0.03);border-radius:8px;padding:8px 10px;line-height:1.6">${item.note}</div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+function hexToRgb(hex){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+function showIslamCats(){
+  document.getElementById('islamCatView').style.display='block';
+  document.getElementById('islamDetailView').style.display='none';
+}
+
+// ─── PROGRESS ─────────────────────────────────────────
+function renderProgress(){
+  // embedded in learn section (not used standalone here)
+}
+
+function renderAllProgress(){
+  const el=document.getElementById('allPlayerProgress');
+  if(!el)return;
+  const colors={letters:'#f5c842',vowels:'#fb923c',rules:'#f87171',words:'#fde68a',surahs:'#34d399'};
+  let html='';
+  [1,2,3,4].forEach(p=>{
+    const plearned=learnedAll[p];
+    const total=Object.values(allCats).reduce((s,cats)=>s+cats.reduce((ss,c)=>ss+c.cards.length,0),0);
+    const done=Object.values(plearned).filter(Boolean).length;
+    const pct=total>0?Math.round((done/total)*100):0;
+    html+=`<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--gold)">${playerNames[p]}</div>
+        <div style="font-size:11px;color:var(--muted)">🔥 ${streaks[p]} days · ${done}/${total} cards</div>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;margin-bottom:12px;">
+        <div style="flex:1;height:8px;background:var(--border);border-radius:10px;overflow:hidden;"><div style="height:100%;border-radius:10px;background:linear-gradient(90deg,var(--gold),var(--mint));width:${pct}%;transition:width 0.8s"></div></div>
+        <div style="font-size:11px;color:var(--gold);font-weight:600;width:36px;text-align:right">${pct}%</div>
+      </div>`;
+    levels.forEach(l=>{
+      const cats=allCats[l.id];
+      const ltotal=cats.reduce((s,c)=>s+c.cards.length,0);
+      const ldone=cats.reduce((s,c,ci)=>s+c.cards.filter((_,ji)=>plearned[l.id+'_'+c.key+'_'+ji]).length,0);
+      const lpct=ltotal>0?Math.round((ldone/ltotal)*100):0;
+      html+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <div style="font-size:10px;color:var(--muted);width:100px;flex-shrink:0">${l.icon} ${l.label}</div>
+        <div style="flex:1;height:4px;background:var(--border);border-radius:10px;overflow:hidden;"><div style="height:100%;border-radius:10px;background:${colors[l.id]};width:${lpct}%"></div></div>
+        <div style="font-size:10px;color:var(--muted);width:28px;text-align:right">${ldone}/${ltotal}</div>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  el.innerHTML=html;
+}
+
+// ─── DAILY AYAH ───────────────────────────────────────
+function renderDailyAyah(){
+  const a=dailyAyahs[new Date().getDay()%dailyAyahs.length];
+  const ae=a.ar.replace(/'/g,"&apos;").replace(/"/g,"&quot;");
+  document.getElementById('dailyAyah').innerHTML=`
+    <div class="ayah-badge">🌙 Ayah of the Day</div>
+    <div class="ayah-ar">${a.ar}</div>
+    <div class="ayah-tr">${a.tr}</div>
+    <div class="ayah-en">${a.en}</div>
+    <div class="ayah-src">${a.src}</div>
+    <button class="ayah-spk" onclick="iSpk('${ae}',0.8,null)">🔊 Hear this Ayah</button>
+  `;
+}
+
+// ─── CELEBRATION ──────────────────────────────────────
+function celebrate(emoji,title,msg){
+  const cel=document.getElementById('celebration');
+  document.getElementById('celEmoji').textContent=emoji;
+  document.getElementById('celTitle').textContent=title;
+  document.getElementById('celMsg').textContent=msg;
+  cel.classList.add('show');
+  launchConfetti();
+}
+function closeCelebration(){document.getElementById('celebration').classList.remove('show');}
+function launchConfetti(){
+  const wrap=document.getElementById('confettiWrap');wrap.classList.add('show');wrap.innerHTML='';
+  const colors=['#f5c842','#34d399','#60c5fa','#f87171','#a78bfa','#fb923c'];
+  for(let i=0;i<60;i++){
+    const p=document.createElement('div');p.className='conf-piece';
+    p.style.cssText=`left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;animation-duration:${1.5+Math.random()*1.5}s;animation-delay:${Math.random()*0.8}s;`;
+    wrap.appendChild(p);
+  }
+  setTimeout(()=>{wrap.classList.remove('show');wrap.innerHTML='';},3500);
+}
+
+// ─── AUDIO ────────────────────────────────────────────
+function setStatus(m){const e=document.getElementById('audioSt');if(e)e.textContent=m;}
+function setRep(n,btn){repCount=n;document.querySelectorAll('.rbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+
+function iSpk(text,rate,btn){
+  if(!('speechSynthesis' in window)){setStatus('Audio not supported — use Chrome/Safari');return;}
+  window.speechSynthesis.cancel();
+  if(btn)btn.classList.add('spin');
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ar-SA';u.rate=rate;u.pitch=1;u.volume=1;
+  const v=window.speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));
+  if(v)u.voice=v;
+  u.onend=()=>{if(btn)btn.classList.remove('spin');setStatus('✅ Now you say it!');};
+  u.onerror=()=>{if(btn)btn.classList.remove('spin');setStatus('⚠️ Check volume — try Chrome!');};
+  window.speechSynthesis.speak(u);
+  setStatus(rate<0.6?'🐢 Playing slowly...':'🔊 Playing...');
+}
+
+async function spkNTimes(text,rate,n){
+  if(isSpeaking){window.speechSynthesis.cancel();isSpeaking=false;setStatus('Stopped.');return;}
+  if(!('speechSynthesis' in window)){setStatus('Not supported');return;}
+  if(window.speechSynthesis.getVoices().length===0) await new Promise(r=>{window.speechSynthesis.onvoiceschanged=r;setTimeout(r,1200);});
+  isSpeaking=true;let ct=0;
+  function go(){
+    if(!isSpeaking||ct>=n){isSpeaking=false;setStatus(ct>=n?`✅ Done (${n}×) — your turn!`:'Stopped.');return;}
+    ct++;if(n>1)setStatus(`🔊 Playing (${ct}/${n})...`);
+    const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=rate;u.pitch=1;u.volume=1;
+    const v=window.speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));if(v)u.voice=v;
+    u.onend=()=>setTimeout(go,rate<0.6?1300:600);
+    u.onerror=()=>{isSpeaking=false;setStatus('Error — check volume!');};
+    window.speechSynthesis.speak(u);
+  }
+  setStatus('🔊 Playing...');go();
+}
+function spkWord(){spkNTimes(getCard().ar,0.88,repCount);}
+function spkSlow(){spkNTimes(getCard().ar,0.42,repCount);}
+function spkEx(){const c=getCard();if(c.ex)spkNTimes(c.ex.ar,0.78,repCount);else setStatus('No example for this card.');}
+
+// ─── SWIPE ────────────────────────────────────────────
+let sx=0;
+document.getElementById('mainCard').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+document.getElementById('mainCard').addEventListener('touchend',e=>{const d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>45)navCard(d>0?1:-1);});
+
+// ─── INIT ─────────────────────────────────────────────
+if('speechSynthesis' in window){
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged=()=>{
+    const v=window.speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));
+    setStatus(v?`✅ Arabic voice ready: ${v.name}`:'ℹ️ No Arabic voice — default voice used');
+  };
+}
+
+buildLevelTabs();buildCats();renderCard();renderDots();
+renderDailyAyah();buildIslamCats();
+renderStreakDisplay();renderAllProgress();
+
+// Welcome message
+setTimeout(()=>{
+  const hour=new Date().getHours();
+  const greeting=hour<12?'صباح الخير':'مساء الخير';
+  celebrate('🌙',greeting+' — Welcome!','BismiLlah — In the name of Allah. Begin your learning journey today. Every letter brings you closer to the Quran! 📖');
+},800);
+
+// ═══════════════ PWA ═══════════════
+
+// 1. Generate app icon using Canvas
+function generateIcon(size){
+  const c=document.createElement('canvas');
+  c.width=c.height=size;
+  const ctx=c.getContext('2d');
+  // Background
+  const g=ctx.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+  g.addColorStop(0,'#0d1a2e');g.addColorStop(1,'#06080f');
+  ctx.fillStyle=g;ctx.beginPath();
+  ctx.roundRect(0,0,size,size,size*0.2);ctx.fill();
+  // Gold glow
+  const g2=ctx.createRadialGradient(size/2,size*0.4,0,size/2,size*0.4,size*0.45);
+  g2.addColorStop(0,'rgba(245,200,66,0.25)');g2.addColorStop(1,'rgba(245,200,66,0)');
+  ctx.fillStyle=g2;ctx.beginPath();
+  ctx.roundRect(0,0,size,size,size*0.2);ctx.fill();
+  // Crescent moon
+  const cx=size/2, cy=size*0.38, r=size*0.22;
+  ctx.fillStyle='#f5c842';
+  ctx.shadowColor='rgba(245,200,66,0.6)';ctx.shadowBlur=size*0.08;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#0d1a2e';ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(cx+r*0.38,cy-r*0.1,r*0.82,0,Math.PI*2);ctx.fill();
+  // Arabic text بسم
+  ctx.shadowColor='rgba(245,200,66,0.4)';ctx.shadowBlur=size*0.04;
+  ctx.fillStyle='#f5c842';
+  ctx.font=`bold ${size*0.13}px "Scheherazade New",serif`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('بسم الله',cx,size*0.7);
+  // Small stars
+  ctx.shadowBlur=0;ctx.fillStyle='rgba(245,200,66,0.6)';
+  [[0.15,0.2],[0.85,0.25],[0.1,0.6],[0.9,0.55]].forEach(([x,y])=>{
+    ctx.beginPath();ctx.arc(x*size,y*size,size*0.015,0,Math.PI*2);ctx.fill();
+  });
+  return c.toDataURL('image/png');
+}
+
+// 2. Build manifest blob and inject it
+function setupManifest(){
+  const icon192=generateIcon(192);
+  const icon512=generateIcon(512);
+  const manifest={
+    name:'Family Quran & Islam',
+    short_name:'Family Quran',
+    description:'Learn Quran & Islam — Hassan, Foziya, Jumana & Haniya',
+    start_url:'.',
+    display:'standalone',
+    background_color:'#06080f',
+    theme_color:'#f5c842',
+    orientation:'portrait-primary',
+    categories:['education','lifestyle'],
+    icons:[
+      {src:icon192,sizes:'192x192',type:'image/png',purpose:'any maskable'},
+      {src:icon512,sizes:'512x512',type:'image/png',purpose:'any maskable'},
+    ]
+  };
+  const blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  document.getElementById('manifestLink').href=url;
+  // Apple touch icon
+  document.getElementById('appleIcon').href=icon192;
+}
+
+// 3. Service Worker — registers sw.js file
+function setupServiceWorker(){
+  if(!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('sw.js', {scope: '/'}).catch(()=>{});
+}
+
+// 4. Install prompt
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  // Show banner after 3s if not dismissed
+  const dismissed=localStorage.getItem('installDismissed');
+  if(!dismissed) setTimeout(()=>document.getElementById('installBanner').classList.remove('hidden'),3000);
+});
+
+function installApp(){
+  document.getElementById('installBanner').classList.add('hidden');
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(r=>{
+      if(r.outcome==='accepted') celebrate('🎉','App Installed!','Family Quran is now on your home screen! بارك الله فيكم 🌙');
+      deferredPrompt=null;
+    });
+  } else {
+    // iOS / fallback instructions
+    const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(isIOS){
+      celebrate('📱','Install on iPhone/iPad','Tap the Share button ⬆️ at the bottom of Safari, then tap "Add to Home Screen" and then "Add"!');
+    } else {
+      celebrate('📱','Install this App','In Chrome: tap the 3-dot menu (⋮) → "Add to Home screen" → "Install". Then open it from your home screen!');
+    }
+  }
+}
+
+function dismissInstall(){
+  document.getElementById('installBanner').classList.add('hidden');
+  localStorage.setItem('installDismissed','1');
+}
+
+// 5. Offline indicator
+window.addEventListener('online',()=>document.getElementById('offlineBadge').classList.remove('show'));
+window.addEventListener('offline',()=>document.getElementById('offlineBadge').classList.add('show'));
+if(!navigator.onLine) document.getElementById('offlineBadge').classList.add('show');
+
+// 6. Installed app detection
+window.addEventListener('appinstalled',()=>{
+  document.getElementById('installBanner').classList.add('hidden');
+  celebrate('🎉','App Installed!','Family Quran is now on your home screen! بارك الله فيكم 🌙');
+});
+
+// Init PWA
+setupManifest();
+setupServiceWorker(); // handles its own fallback silently
+
+// Show manual install tip for iOS (no beforeinstallprompt event)
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+if(isIOS&&!isStandalone&&!localStorage.getItem('installDismissed')){
+  setTimeout(()=>{
+    const b=document.getElementById('installBanner');
+    b.querySelector('.install-title').textContent='Add to Home Screen 📱';
+    b.querySelector('.install-sub').textContent='Tap Share ⬆️ → "Add to Home Screen" in Safari to install!';
+    b.classList.remove('hidden');
+  },3000);
+}
+
+// Note: all learning progress is saved in localStorage — works fully offline
+// The app data (cards, content) is embedded in this single HTML file
+</script>
+</body>
+</html>
